@@ -69,3 +69,8 @@ _to_delete/        ← 待 Ben 自己刪嘅舊檔
   回測框頂 −5%~+8% 或貼 10 週線、30 週線向上、橫行 U/D>1、回調縮量；有盈利 + EPS/收入 YoY>0
 - 行業轉強只做參考（🔥 排前）；差一個條件嘅放「觀察名單」
 - 單隻檢查：python3 scripts/s2_pullback.py TICKER
+
+## 大市寬度 Market Monitor（2026-11-29 加入）
+- scripts/breadth.py（us_screener.py 調用）→ modules/us-screener/breadth.csv（每日一行）+ latest.json "breadth"（最近 20 日）
+- 參考 Stockbee：今日升/跌 4%、5/10 日比率、季/月升跌 25%、月升跌 50%、T2108（40 日線，冇就 50 日線）、S&P
+- 未有：34 日升跌 13%；升 4% 未要求成交量大過上日
