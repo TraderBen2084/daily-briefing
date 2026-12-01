@@ -74,3 +74,9 @@ _to_delete/        ← 待 Ben 自己刪嘅舊檔
 - scripts/breadth.py（us_screener.py 調用）→ modules/us-screener/breadth.csv（每日一行）+ latest.json "breadth"（最近 20 日）
 - 參考 Stockbee：今日升/跌 4%、5/10 日比率、季/月升跌 25%、月升跌 50%、T2108（40 日線，冇就 50 日線）、S&P
 - 未有：34 日升跌 13%；升 4% 未要求成交量大過上日
+
+## X 新聞好淡指標（2026-11-30 加入）
+- scripts/news_sentiment.py（build_news.py 自動調用）→ modules/x-news/sentiment.json；標普收市存 modules/x-news/spx.csv
+- 分數 = Σ(利好+1/利淡−1/中性0 × 重要度)÷Σ重要度，只計 美股/宏觀/AI；周末新聞併入下一個交易日
+- 3 日平均 vs 標普 3 日：新聞偏淡（z ≤ −0.8 或 ≤ −0.30）而標普冇跌 = 壞消息唔跌（見底）；相反 = 好消息唔升（見頂）
+- 顯示：X 新聞頁頂（連圖）+ 美股頁（精簡版）
