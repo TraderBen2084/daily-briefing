@@ -81,3 +81,9 @@ _to_delete/        ← 待 Ben 自己刪嘅舊檔
 - 3 日平均 vs 標普 3 日：新聞排喺之前 60 個交易日最淡 20% 而標普冇跌 = 壞消息唔跌（見底）；最好 20% 而標普冇升 = 好消息唔升（見頂）
 - 唔用固定界線（Grok 標籤 / 帳戶 / 數量會變）；首 20 個交易日只顯示分數，唔出訊號
 - 顯示：X 新聞頁頂（連圖）+ 美股頁（精簡版）
+
+## News Intelligence v2（2026-12-02 開始，Ben 已批准）
+- 決定：分類由 Grok 寫入時做（方案 A）；v2 剔價格新聞 + 【未證實】；方向以美股大市為準；舊 14 日之後補分類；Balanced composite / 板塊好淡等 60 個交易日數據後先做
+- 第 1 步已完成：news_sentiment.py 並排計 legacy（頂層欄位，不變）+ v2（days[].v2）+ 覆蓋數字（days[].cov）；每次結果追加入 modules/x-news/sentiment_history.csv
+- Grok 新欄位（每條新聞可選加寫）：類別 / 範圍 / 類型 / 大市方向 / 板塊；build_news.py FIELD 已識別，冇寫都照常運作
+- 技術報告：https://claude.ai/artifact/1Hzk8LSXzfGudvqtzfX56B
