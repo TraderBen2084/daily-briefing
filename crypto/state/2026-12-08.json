@@ -1,0 +1,46 @@
+{
+ "date": "2026-12-08",
+ "generated": "2026-12-08 20:06",
+ "risk": {
+  "label": "Risk-off",
+  "sum": -5,
+  "votes": {
+   "nasdaq_trend": -1,
+   "dxy": -1,
+   "real_yield": -1,
+   "stablecoin_mcap": -1,
+   "btc_etf_flow": -1
+  },
+  "coverage": "覆蓋 5/5"
+ },
+ "alt": {
+  "label": "山寨友好",
+  "sum": 2,
+  "votes": {
+   "btc_dominance": 1,
+   "eth_btc": 1,
+   "alt_vs_btc_mcap": 1,
+   "breadth": -1,
+   "alt_volume_share": 0
+  },
+  "coverage": "覆蓋 5/5"
+ },
+ "btc": {
+  "label": "熊市",
+  "fundamental_avg": 28.9,
+  "factors": {
+   "valuation": 97.1,
+   "holder": 0.0,
+   "liquidity": 10.0,
+   "flows": 8.4
+  },
+  "trend": 0.0,
+  "coverage": "覆蓋 5/5"
+ },
+ "coins": {},
+ "coverage_pct": 100.0,
+ "warnings": [
+  "跨市場風險偏好 = Risk-off：唔開新全倉，只做已有倉位管理。",
+  "24 小時內有事件（FOMC 議息 2026-12-09 14:00）：唔開全倉新倉。"
+ ]
+}
