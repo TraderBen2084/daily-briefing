@@ -1,0 +1,437 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Cycle Dashboard · 2026-12-09</title>
+<style>
+:root{--bg:#0b0e11;--panel:#181a20;--panel2:#1e2329;--line:#2b3139;--tx:#eaecef;--mut:#848e9c}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);font-family:"Noto Sans TC",-apple-system,"PingFang TC",sans-serif;padding:22px 18px 40px;max-width:1200px;margin:auto}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+header{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px;border-bottom:1px solid var(--line);padding-bottom:14px}
+h1{font-size:24px;letter-spacing:1px}
+h1 span{color:#f0b90b}
+.date{color:var(--mut);font-size:14px}
+.verdict{margin:16px 0 24px;background:var(--panel);border:1px solid var(--line);border-left:4px solid #22c55e;border-radius:8px;padding:14px 16px}
+.verdict .big{font-size:16px;font-weight:700;color:#22c55e}
+.verdict .bars{display:flex;gap:26px;margin-top:10px;font-size:13px;color:var(--mut)}
+.bar{flex:1;max-width:320px}.bar i{display:block;height:7px;border-radius:4px;background:var(--line);margin-top:5px;position:relative;overflow:hidden}
+.bar i b{position:absolute;left:0;top:0;bottom:0;border-radius:4px}
+h2{font-size:17px;margin:26px 0 12px;color:#cbd5e1;letter-spacing:2px}
+h2 small{color:var(--mut);font-weight:400;letter-spacing:0;margin-left:8px;font-size:12px}
+.igrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:12px}
+.icard{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--sc);border-radius:8px;padding:12px 14px}
+.icard-top{display:flex;align-items:center;gap:8px}.iname{font-weight:700;font-size:15px}
+.lead{margin-left:auto;color:#f59e0b;font-size:12px}
+.isub{color:var(--mut);font-size:12px;margin:3px 0 8px}
+.icard-mid{display:flex;align-items:center;gap:12px}
+.gauge{width:74px;flex:none}
+.ival{font-size:18px;font-weight:800}.ivtxt{font-size:12.5px;color:var(--mut)}
+.idesc{font-size:12.5px;margin-top:8px;line-height:1.5}
+.isrc{font-size:11px;color:#6b7280;margin-top:6px}
+.layer{display:flex;align-items:stretch;gap:10px;background:var(--panel2);border:1px solid var(--line);border-radius:8px;margin-bottom:8px;overflow:hidden}
+.spine{width:34px;flex:none;display:flex;align-items:center;justify-content:center;font-size:15px;color:#fff}
+.lmeta{width:128px;flex:none;padding:9px 0}
+.lname{font-weight:700;font-size:14px}.len{color:var(--mut);font-size:11px}
+.chips{flex:1;display:flex;flex-wrap:wrap;gap:6px;padding:8px 0;align-content:center}
+.chip{background:#252930;border:1px solid #2b3139;border-radius:6px;padding:3px 8px;font-size:11.5px;display:inline-flex;gap:6px;align-items:baseline}
+.chip b{font-family:ui-monospace,Menlo,monospace}.chip i{font-style:normal;color:var(--mut)}
+.chip em,.chip u{font-style:normal;text-decoration:none;font-family:ui-monospace,Menlo,monospace}
+.chip .g{color:#0ecb81}.chip .r{color:#f6465a}.chip.na{color:#4b5563}
+.chip.weak{opacity:.45}
+.wl{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:12px}
+.wlcol{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.wlhd{font-weight:700;font-size:14px;margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.wlhd small{display:block;color:var(--mut);font-weight:400;font-size:11px;margin-top:3px}
+.wlrow{display:flex;align-items:baseline;gap:8px;padding:5px 0;font-size:12.5px;border-bottom:1px dashed #23272e}
+.wlrow:last-child{border-bottom:none}
+.wlrow b{font-family:ui-monospace,Menlo,monospace;min-width:66px}
+.wlrow i{font-style:normal;color:var(--mut);min-width:64px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wlay{color:#6b7280;font-size:11px;flex:1;text-align:right;white-space:nowrap}
+.wlrow em,.wlrow u,.wlrow s{font-style:normal;text-decoration:none;font-family:ui-monospace,Menlo,monospace;min-width:50px;text-align:right}
+.wlrow .g{color:#0ecb81}.wlrow .r{color:#f6465a}
+.wlrow u{color:#f0b90b}.wlrow s{color:var(--mut);min-width:38px}
+.wlempty{color:var(--mut);font-size:12.5px;padding:8px 0}
+.llight{width:96px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:13px;font-weight:700;gap:2px;border-left:1px solid var(--line)}
+.dot{width:11px;height:11px;border-radius:50%;box-shadow:0 0 8px currentColor}
+.llight small{color:var(--mut);font-weight:400;font-size:11px}
+footer{margin-top:28px;color:#6b7280;font-size:12px;line-height:1.8;border-top:1px solid var(--line);padding-top:14px}
+@media(max-width:640px){
+.layer{display:grid;grid-template-columns:34px 1fr auto;gap:0}
+.spine{grid-row:1/3}
+.lmeta{width:auto;padding:8px 10px 0}
+.llight{grid-column:3;grid-row:1;width:auto;flex-direction:row;align-items:center;border-left:none;padding:8px 12px 0 8px;justify-content:flex-end;gap:6px;white-space:nowrap}
+.chips{grid-column:2/4;grid-row:2;padding:6px 10px 10px}
+}
+</style><style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap');
+.qt-nav{position:sticky;top:0;z-index:50;background:rgba(8,9,11,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid #22262d}
+.qt-nav-in{max-width:1100px;margin:0 auto;display:flex;gap:4px;overflow-x:auto;padding:8px 12px;scrollbar-width:none}
+.qt-nav-in::-webkit-scrollbar{display:none}
+.qt-nav a{flex:none;text-decoration:none;color:#a1a7b0;font-size:13px;padding:8px 12px;border-radius:999px;min-height:36px;display:inline-flex;align-items:center;font-family:'Noto Sans TC',sans-serif}
+.qt-nav a.on{background:#f1f2f4;color:#08090b;font-weight:700}
+.qt-nav a.home{font-family:'Space Grotesk',sans-serif;font-weight:700;letter-spacing:.08em;color:#f1f2f4;gap:8px;padding-left:4px}
+
+:root{--ink:#08090b;--panel:#121418;--panel2:#1c1f24;--rule:#22262d;
+  --up:#2fd48f;--down:#ff6577;--muted:#a1a7b0;--text:#f1f2f4}
+body{font-family:'Noto Sans TC',-apple-system,'PingFang TC',sans-serif!important}
+h1,h2{font-family:'Noto Sans TC',-apple-system,'PingFang TC',sans-serif!important;font-weight:700!important}
+.mono{font-family:'Space Grotesk','Noto Sans TC',ui-monospace,monospace!important}
+.qt-hero{display:flex;flex-direction:column;gap:6px;padding:16px;border-radius:6px;background:#1c1f24;margin:0 0 22px}
+.qt-hero .h-top{display:flex;justify-content:space-between;font-size:12px;font-weight:700}
+.qt-hero .h-big{font-family:'Space Grotesk','Noto Sans TC',sans-serif;font-size:34px;font-weight:700;line-height:1.1;color:#fff}
+.qt-hero .h-sub{font-size:13px;line-height:1.5}
+.qt-hero.dn2{background:#6b1d29}.qt-hero.dn1{background:#3a1a20}.qt-hero.up1{background:#12352a}.qt-hero.up2{background:#0f5a3e}
+.qt-hero.dn1 .h-sub,.qt-hero.dn2 .h-sub,.qt-hero.dn1 .h-top,.qt-hero.dn2 .h-top{color:#ffcdd3}
+.qt-hero.up1 .h-sub,.qt-hero.up2 .h-sub,.qt-hero.up1 .h-top,.qt-hero.up2 .h-top{color:#c4f5dd}
+</style><link rel="icon" type="image/svg+xml" href="../assets/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png"><meta name="theme-color" content="#08090b"><style>:root{--bg:#08090b;--panel:#121418;--panel2:#1c1f24;--line:#22262d;--tx:#f1f2f4;--mut:#a1a7b0}body{padding:0!important;max-width:none!important}.qt-aiwrap{max-width:1200px;margin:auto;padding:22px 18px 40px}.qt-aiwrap .qt-hero{margin:16px 0 0}.verdict .big{display:none}.verdict .bars{margin-top:0}</style></head><body><nav class="qt-nav"><div class="qt-nav-in"><a class="home" href="../"><svg viewBox="0 0 120 120" width="22" height="22" aria-hidden="true" style="display:block;flex:none"><rect width="120" height="120" rx="26" fill="#f1f2f4"/><circle cx="60" cy="60" r="28" fill="none" stroke="#08090b" stroke-width="15"/><circle cx="95" cy="95" r="8.5" fill="#13a86b"/></svg>QUANTIMES</a><a class="" href="../us/">美股</a><a class="" href="../hsi/">恒指</a><a class="" href="../gold/">黃金</a><a class="" href="../crypto/">Crypto</a><a class="on" href="../ai-cycle/">AI Cycle</a><a class="" href="../news/">X 新聞</a><a class="" href="../summary/">總評</a><a class="" href="../archive/">存檔</a></div></nav><div class="qt-aiwrap">
+<header><h1><span>AI 產業現金流循環</span> · 每日追蹤</h1>
+<span class="date mono">2026-12-09</span></header>
+<section class="qt-hero up2"><div class="h-top"><span>AI 產業循環</span><span>領先 / 同步指標（0–100）</span></div><div class="h-big">領先 75 · 同步 80</div><div class="h-sub">領先 + 同步指標齊強 → 景氣與需求強勁,順勢操作上游硬件</div></section>
+
+<div class="verdict"><div class="big">領先 + 同步指標齊強 → 景氣與需求強勁,順勢操作上游硬件</div>
+<div class="bars">
+  <div class="bar">領先指標 (CapEx/HBM/GPU交期/ASML) 75<i><b style="width:75%;background:#22c55e"></b></i></div>
+  <div class="bar">同步指標 (TSMC/CoWoS/網通/電力) 80<i><b style="width:80%;background:#22c55e"></b></i></div>
+</div></div>
+
+<h2>今日候選股<small>由 17 層自動篩選 · 純技術過濾,唔係買賣訊號 · 入場前自己覆核圖形同基本面</small></h2>
+
+    <div class="wl">
+      <div class="wlcol"><div class="wlhd">🚀 動能 / 突破 <small>&gt;20MA &gt;50MA · RS 強 · 量 ≥ 1.3x · 當日升</small></div><div class="wlrow"><b>MOD</b><i>Modine</i><span class="wlay">L9 散熱</span><em class="g">+22.7%</em><u>RS 98</u><s>x10.6</s></div><div class="wlrow"><b>DUOL</b><i>多鄰國</i><span class="wlay">L16 消費應用</span><em class="g">+1.1%</em><u>RS 89</u><s>x1.3</s></div></div>
+      <div class="wlcol"><div class="wlhd">🎯 強勢回調 <small>仍企 50MA · RS 強 · 跌穿 20MA 或當日回落</small></div><div class="wlrow"><b>PANW</b><i>Palo Alto</i><span class="wlay">L13 AI 軟體/平台</span><em class="r">-3.2%</em><u>RS 96</u><s>x0.9</s></div><div class="wlrow"><b>ACN</b><i>Accenture</i><span class="wlay">L17 企業/垂直產業</span><em class="r">-3.3%</em><u>RS 96</u><s>x0.7</s></div><div class="wlrow"><b>4901.T</b><i>富士軟片</i><span class="wlay">L7 材料 / 基板</span><em class="r">-0.0%</em><u>RS 93</u><s>x0.2</s></div><div class="wlrow"><b>3661.TW</b><i>世芯-KY</i><span class="wlay">L1 算力晶片</span><em class="r">-2.4%</em><u>RS 91</u><s>x0.7</s></div><div class="wlrow"><b>CRWD</b><i>CrowdStrike</i><span class="wlay">L13 AI 軟體/平台</span><em class="r">-4.2%</em><u>RS 89</u><s>x0.6</s></div><div class="wlrow"><b>IBM</b><i>IBM</i><span class="wlay">L14 AI Agent</span><em class="r">-0.9%</em><u>RS 88</u><s>x1.1</s></div><div class="wlrow"><b>GTLB</b><i>GitLab</i><span class="wlay">L13 AI 軟體/平台</span><em class="r">-7.8%</em><u>RS 83</u><s>x0.5</s></div><div class="wlrow"><b>LIN</b><i>林德</i><span class="wlay">L7 材料 / 基板</span><em class="g">+0.5%</em><u>RS 81</u><s>x0.7</s></div><div class="wlrow"><b>AAPL</b><i>蘋果</i><span class="wlay">L16 消費應用</span><em class="r">-0.5%</em><u>RS 80</u><s>x0.8</s></div><div class="wlrow"><b>XLV</b><i>醫療ETF</i><span class="wlay">L17 企業/垂直產業</span><em class="r">-0.1%</em><u>RS 80</u><s>x0.8</s></div><div class="wlrow"><b>APD</b><i>空氣化工</i><span class="wlay">L7 材料 / 基板</span><em class="r">-0.5%</em><u>RS 72</u><s>x0.9</s></div><div class="wlrow"><b>KMI</b><i>Kinder Morgan</i><span class="wlay">L10 電力能源</span><em class="r">-1.1%</em><u>RS 70</u><s>x0.8</s></div></div>
+    </div>
+
+<h2>9 大關鍵指標<small>★★★ 領先 6-12 月 · ★★ 領先 3-6 月 · 數據更新日:2026-12-06</small></h2>
+<div class="igrid">
+        <div class="icard" style="--sc:#f0b90b">
+          <div class="icard-top"><span class="region">🇺🇸</span>
+            <span class="iname">Cloud CapEx</span>
+            <span class="lead" title="領先性">★★★</span></div>
+          <div class="isub">微軟/Google/Meta/亞馬遜/甲骨文</div>
+          <div class="icard-mid"><svg viewBox="0 0 100 60" class="gauge"><path d="M10 52 A42 42 0 0 1 33 16" stroke="#f6465a" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M39 13 A42 42 0 0 1 61 13" stroke="#f0b90b" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M67 16 A42 42 0 0 1 90 52" stroke="#0ecb81" stroke-width="9" fill="none" stroke-linecap="round"/><g transform="rotate(0 50 52)"><line x1="50" y1="52" x2="50" y2="20" stroke="#e2e8f0" stroke-width="3.5" stroke-linecap="round"/></g><circle cx="50" cy="52" r="5" fill="#e2e8f0"/></svg>
+            <div><div class="ival" style="color:#f0b90b">中性</div>
+            <div class="ivtxt">持平</div></div></div>
+          <div class="idesc">維持 flat:11 月 29 日至 12 月 6 日四大雲廠 (Microsoft/Google/Meta/Amazon) 加 Oracle 均無新 capex 指引或修訂,最新官方指引仍為 10 月底 Q3 財報那一輪;本週相關新聞集中於數據中心基建融資 (30 日內逾 $2,000 億交易) 同 AI 板塊回調,屬資金面而非指引變動。下兩個驗證點:Oracle 12 月 14 日 FY27Q2 財報、四大雲廠 2027 年 1 月底 Q4 財報 (Investing.com/MarketBeat ORCL 財報日程、Inforcapital 2026-12-06,截至 2026-12-06)</div>
+          <div class="isrc">數據更新日:2026-12-06</div>
+        </div>
+        <div class="icard" style="--sc:#0ecb81">
+          <div class="icard-top"><span class="region">🇰🇷</span>
+            <span class="iname">HBM 價格</span>
+            <span class="lead" title="領先性">★★★</span></div>
+          <div class="isub">SK hynix / Samsung / Micron</div>
+          <div class="icard-mid"><svg viewBox="0 0 100 60" class="gauge"><path d="M10 52 A42 42 0 0 1 33 16" stroke="#f6465a" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M39 13 A42 42 0 0 1 61 13" stroke="#f0b90b" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M67 16 A42 42 0 0 1 90 52" stroke="#0ecb81" stroke-width="9" fill="none" stroke-linecap="round"/><g transform="rotate(55 50 52)"><line x1="50" y1="52" x2="50" y2="20" stroke="#e2e8f0" stroke-width="3.5" stroke-linecap="round"/></g><circle cx="50" cy="52" r="5" fill="#e2e8f0"/></svg>
+            <div><div class="ival" style="color:#0ecb81">強勁</div>
+            <div class="ivtxt">趨勢向上</div></div></div>
+          <div class="idesc">維持 up,新數據再確認升勢:TrendForce 12 月 3 日報告 — 2027 年 HBM 平均售價料升約 122%,HBM4 佔 HBM 出貨比重由 2026 年 31% 升至 2027 年 51%,HBM4E (第七代) 2027 下半年放量;市場報導 Samsung 已完成 2027 年 HBM4 價格談判、HBM ASP 料升約 150% (未經公司確認),SK hynix 10 月法說已稱 2027 年量價談定。原 11 月 18 日 TrendForce HBM4 2027 年價 $3-5.5/Gb (2026 年約 $2.05/Gb) 結論不變 (TrendForce 2026-12-03 / VLSI Korea 2026-12-04,截至 2026-12-06)</div>
+          <div class="isrc">數據更新日:2026-12-06</div>
+        </div>
+        <div class="icard" style="--sc:#f6465a">
+          <div class="icard-top"><span class="region">🇰🇷</span>
+            <span class="iname">DDR / NAND 價格</span>
+            <span class="lead" title="領先性">★★☆</span></div>
+          <div class="isub">DRAM / NAND Spot</div>
+          <div class="icard-mid"><svg viewBox="0 0 100 60" class="gauge"><path d="M10 52 A42 42 0 0 1 33 16" stroke="#f6465a" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M39 13 A42 42 0 0 1 61 13" stroke="#f0b90b" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M67 16 A42 42 0 0 1 90 52" stroke="#0ecb81" stroke-width="9" fill="none" stroke-linecap="round"/><g transform="rotate(-55 50 52)"><line x1="50" y1="52" x2="50" y2="20" stroke="#e2e8f0" stroke-width="3.5" stroke-linecap="round"/></g><circle cx="50" cy="52" r="5" fill="#e2e8f0"/></svg>
+            <div><div class="ival" style="color:#f6465a">轉弱</div>
+            <div class="ivtxt">趨勢向下</div></div></div>
+          <div class="idesc">維持 down,跌勢加劇:TrendForce 12 月 2 日現貨週報 — 主流 DDR4 1Gx8 3200MT/s 由 11/25 US$43.21 跌至 12/1 US$42.06 (-2.66%),跌幅較前週 (-1.61%) 擴大、連續三週下跌;NAND 512Gb TLC wafer 本週再跌 8.18% 至 US$12.659 (11/30),遠大於前週 -3.18%。原因:OEM 同模組廠做年底庫存審核、消化現有存貨令採購低迷,部分供應商因庫存及現金流壓力暗中降價試水但買方不接;NAND 成交量下滑、通路與模組廠繼續去庫存,市場預期下季需求仍弱。合約價端未反轉 (TrendForce 2026-12-02,截至 2026-12-06)</div>
+          <div class="isrc">數據更新日:2026-12-06</div>
+        </div>
+        <div class="icard" style="--sc:#0ecb81">
+          <div class="icard-top"><span class="region">🇹🇼</span>
+            <span class="iname">TSMC 月營收</span>
+            <span class="lead" title="領先性">★★★</span></div>
+          <div class="isub">AI 收入貢獻</div>
+          <div class="icard-mid"><svg viewBox="0 0 100 60" class="gauge"><path d="M10 52 A42 42 0 0 1 33 16" stroke="#f6465a" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M39 13 A42 42 0 0 1 61 13" stroke="#f0b90b" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M67 16 A42 42 0 0 1 90 52" stroke="#0ecb81" stroke-width="9" fill="none" stroke-linecap="round"/><g transform="rotate(55 50 52)"><line x1="50" y1="52" x2="50" y2="20" stroke="#e2e8f0" stroke-width="3.5" stroke-linecap="round"/></g><circle cx="50" cy="52" r="5" fill="#e2e8f0"/></svg>
+            <div><div class="ival" style="color:#0ecb81">強勁</div>
+            <div class="ivtxt">YoY +59.7%</div></div></div>
+          <div class="idesc">YoY > 25% 持續成長,月增健康</div>
+          <div class="isrc">數據更新日:2026-12-06</div>
+        </div>
+        <div class="icard" style="--sc:#0ecb81">
+          <div class="icard-top"><span class="region">🇹🇼</span>
+            <span class="iname">CoWoS 產能利用率</span>
+            <span class="lead" title="領先性">★★★</span></div>
+          <div class="isub">先進封裝</div>
+          <div class="icard-mid"><svg viewBox="0 0 100 60" class="gauge"><path d="M10 52 A42 42 0 0 1 33 16" stroke="#f6465a" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M39 13 A42 42 0 0 1 61 13" stroke="#f0b90b" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M67 16 A42 42 0 0 1 90 52" stroke="#0ecb81" stroke-width="9" fill="none" stroke-linecap="round"/><g transform="rotate(55 50 52)"><line x1="50" y1="52" x2="50" y2="20" stroke="#e2e8f0" stroke-width="3.5" stroke-linecap="round"/></g><circle cx="50" cy="52" r="5" fill="#e2e8f0"/></svg>
+            <div><div class="ival" style="color:#0ecb81">強勁</div>
+            <div class="ivtxt">利用率 100%</div></div></div>
+          <div class="idesc">接近滿載 (>90%),擴產持續</div>
+          <div class="isrc">數據更新日:2026-12-06</div>
+        </div>
+        <div class="icard" style="--sc:#f0b90b">
+          <div class="icard-top"><span class="region">🇺🇸</span>
+            <span class="iname">GPU 交期</span>
+            <span class="lead" title="領先性">★★★</span></div>
+          <div class="isub">Blackwell / Rubin</div>
+          <div class="icard-mid"><svg viewBox="0 0 100 60" class="gauge"><path d="M10 52 A42 42 0 0 1 33 16" stroke="#f6465a" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M39 13 A42 42 0 0 1 61 13" stroke="#f0b90b" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M67 16 A42 42 0 0 1 90 52" stroke="#0ecb81" stroke-width="9" fill="none" stroke-linecap="round"/><g transform="rotate(0 50 52)"><line x1="50" y1="52" x2="50" y2="20" stroke="#e2e8f0" stroke-width="3.5" stroke-linecap="round"/></g><circle cx="50" cy="52" r="5" fill="#e2e8f0"/></svg>
+            <div><div class="ival" style="color:#f0b90b">中性</div>
+            <div class="ivtxt">交期 4 個月</div></div></div>
+          <div class="idesc">訊號混合,持續觀察</div>
+          <div class="isrc">數據更新日:2026-12-06</div>
+        </div>
+        <div class="icard" style="--sc:#0ecb81">
+          <div class="icard-top"><span class="region">🇺🇸</span>
+            <span class="iname">Networking 訂單</span>
+            <span class="lead" title="領先性">★★☆</span></div>
+          <div class="isub">Broadcom / Arista</div>
+          <div class="icard-mid"><svg viewBox="0 0 100 60" class="gauge"><path d="M10 52 A42 42 0 0 1 33 16" stroke="#f6465a" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M39 13 A42 42 0 0 1 61 13" stroke="#f0b90b" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M67 16 A42 42 0 0 1 90 52" stroke="#0ecb81" stroke-width="9" fill="none" stroke-linecap="round"/><g transform="rotate(55 50 52)"><line x1="50" y1="52" x2="50" y2="20" stroke="#e2e8f0" stroke-width="3.5" stroke-linecap="round"/></g><circle cx="50" cy="52" r="5" fill="#e2e8f0"/></svg>
+            <div><div class="ival" style="color:#0ecb81">強勁</div>
+            <div class="ivtxt">趨勢向上</div></div></div>
+          <div class="idesc">維持 up,本週無新硬數據:Ming-Chi Kuo 11 月 20 日有關 Google 砍 2027 年 Broadcom TPU 8i 約 100 萬顆 (約 -20%)、改增 MediaTek 設計 TPU 8t 之調查本週未見新進展,Broadcom 與 Google 仍未確認亦未否認。硬數據未轉差:Arista 11 月 3 日 Q3 收入 $3.66B (YoY +58.5%) 並再上調全年指引;Broadcom FY26Q3 AI 收入 $16.7B (YoY +221%)、Q4 AI 收入指引約 $21.7B。關鍵驗證點為 Broadcom 12 月 9 日 FY26Q4 財報及 FY27 AI 指引 (3 日內) (Yahoo Finance/Motley Fool 2026-12-02,截至 2026-12-06)</div>
+          <div class="isrc">數據更新日:2026-12-06</div>
+        </div>
+        <div class="icard" style="--sc:#0ecb81">
+          <div class="icard-top"><span class="region">🇳🇱</span>
+            <span class="iname">ASML 新訂單</span>
+            <span class="lead" title="領先性">★★★</span></div>
+          <div class="isub">Book-to-Bill</div>
+          <div class="icard-mid"><svg viewBox="0 0 100 60" class="gauge"><path d="M10 52 A42 42 0 0 1 33 16" stroke="#f6465a" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M39 13 A42 42 0 0 1 61 13" stroke="#f0b90b" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M67 16 A42 42 0 0 1 90 52" stroke="#0ecb81" stroke-width="9" fill="none" stroke-linecap="round"/><g transform="rotate(55 50 52)"><line x1="50" y1="52" x2="50" y2="20" stroke="#e2e8f0" stroke-width="3.5" stroke-linecap="round"/></g><circle cx="50" cy="52" r="5" fill="#e2e8f0"/></svg>
+            <div><div class="ival" style="color:#0ecb81">強勁</div>
+            <div class="ivtxt">B/B 1.10</div></div></div>
+          <div class="idesc">B/B > 1,訂單持續增加</div>
+          <div class="isrc">數據更新日:2026-12-06</div>
+        </div>
+        <div class="icard" style="--sc:#0ecb81">
+          <div class="icard-top"><span class="region">🇺🇸</span>
+            <span class="iname">電力相關訂單</span>
+            <span class="lead" title="領先性">★★☆</span></div>
+          <div class="isub">Vertiv / Eaton / GE Vernova</div>
+          <div class="icard-mid"><svg viewBox="0 0 100 60" class="gauge"><path d="M10 52 A42 42 0 0 1 33 16" stroke="#f6465a" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M39 13 A42 42 0 0 1 61 13" stroke="#f0b90b" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M67 16 A42 42 0 0 1 90 52" stroke="#0ecb81" stroke-width="9" fill="none" stroke-linecap="round"/><g transform="rotate(55 50 52)"><line x1="50" y1="52" x2="50" y2="20" stroke="#e2e8f0" stroke-width="3.5" stroke-linecap="round"/></g><circle cx="50" cy="52" r="5" fill="#e2e8f0"/></svg>
+            <div><div class="ival" style="color:#0ecb81">強勁</div>
+            <div class="ivtxt">趨勢向上</div></div></div>
+          <div class="idesc">維持 up 且訊號轉強:GE Vernova CEO Scott Strazik 12 月 3 日於 Goldman Sachs Industrials 會議上調目標 — 2027 年總 backlog 料超 $2,500 億 (約 +27%),燃氣機組合約容量目標提高至 2027 年底 ≥150GW (原為 2026 年底 >130GW),其中約 90GW 為確認 backlog、其餘為預留容量;本季燃氣輪機簽約指引由 ≥13GW 上調至 15-20GW。SoftBank 俄亥俄項目近 8GW、過半合約現金已於出貨前收取,出貨 2028-2029 年加速。當日 GEV 升約 3.5%,其後再因能源許可法案消息走高。下次驗證為 GEV Q4 財報 (Investing.com 會議紀錄 / TipRanks / Motley Fool 2026-12-03~04,截至 2026-12-06)</div>
+          <div class="isrc">數據更新日:2026-12-06</div>
+        </div></div>
+
+
+<h2>17 層供應鏈輪動圖<small>Relative Rotation Graph · 基準 SPY · 每層 = 層內股票等權指數 · 正常順時針轉:改善 → 領先 → 轉弱 → 落後 · 撳一層睇佢條尾</small></h2>
+<div class="rrg">
+  <div class="rrg-bar">
+    <div class="rrg-seg" id="rrgSeg"></div>
+    <span class="rrg-note" id="rrgNote"></span>
+  </div>
+  <div class="rrg-wrap"><svg id="rrgSvg" viewBox="0 0 600 600" preserveAspectRatio="xMidYMid meet"></svg></div>
+  <div class="rrg-list" id="rrgList"></div>
+  <div class="rrg-foot">大點 = 最新位置,細點 = 之前幾期 · 箭咀 = 最近一期移動方向 · 亞洲 / 歐洲股用當地貨幣計 · 技術參考,唔係買賣訊號</div>
+</div>
+<style>
+.rrg{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px 14px;margin-bottom:14px}
+.rrg-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.rrg-seg{display:inline-flex;background:var(--panel2);border:1px solid var(--line);border-radius:7px;padding:2px}
+.rrg-seg button{background:none;border:0;color:var(--mut);font:inherit;font-size:13px;padding:4px 14px;border-radius:5px;cursor:pointer}
+.rrg-seg button.on{background:#2b3139;color:var(--tx);font-weight:700}
+.rrg-note{color:var(--mut);font-size:12px}
+.rrg-wrap{max-width:620px;margin:0 auto}
+#rrgSvg{width:100%;height:auto;display:block;touch-action:manipulation}
+#rrgSvg text{font-family:"Noto Sans TC",-apple-system,"PingFang TC",sans-serif}
+#rrgSvg .lay{cursor:pointer;transition:opacity .15s}
+#rrgSvg.focus .lay{opacity:.12}#rrgSvg.focus .lay.on{opacity:1}
+.rrg-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px;margin-top:10px}
+.rrg-q{background:var(--panel2);border:1px solid var(--line);border-top:3px solid var(--qc);border-radius:8px;padding:8px 10px}
+.rrg-q h4{font-size:13px;color:var(--qc);margin-bottom:5px;letter-spacing:1px}
+.rrg-q h4 small{color:var(--mut);font-weight:400;margin-left:6px;letter-spacing:0}
+.rrg-it{display:flex;align-items:center;gap:7px;font-size:12.5px;padding:3px 4px;border-radius:5px;cursor:pointer}
+.rrg-it:hover,.rrg-it.on{background:#2b3139}
+.rrg-it b{font-family:ui-monospace,Menlo,monospace;color:var(--mut);min-width:26px}
+.rrg-it span{flex:1}
+.rrg-it em{font-style:normal;font-family:ui-monospace,Menlo,monospace;font-size:11.5px;color:var(--mut)}
+.rrg-it i{font-style:normal;width:16px;text-align:center}
+.rrg-empty{color:#4b5563;font-size:12px;padding:3px 4px}
+.rrg-foot{color:#6b7280;font-size:11px;margin-top:10px;line-height:1.6}
+</style>
+<script>
+(function(){
+var P={"data": {"W": [{"num": 1, "name": "算力晶片", "en": "GPU / ASIC", "n": 11, "pts": [[98.02, 98.67, "2026-11-06"], [98.51, 100.18, "2026-11-13"], [98.25, 99.75, "2026-11-20"], [98.59, 100.13, "2026-11-27"], [99.18, 101.32, "2026-12-04"], [99.4, 100.94, "2026-12-09"]], "quad": "IMPROVING"}, {"num": 2, "name": "記憶體 / 儲存", "en": "HBM / DRAM / NAND", "n": 10, "pts": [[98.41, 99.16, "2026-11-06"], [98.29, 99.71, "2026-11-13"], [98.07, 99.85, "2026-11-20"], [98.42, 100.57, "2026-11-27"], [99.31, 101.95, "2026-12-04"], [99.75, 101.5, "2026-12-10"]], "quad": "IMPROVING"}, {"num": 3, "name": "網通 / 光通訊", "en": "Networking / Optics", "n": 13, "pts": [[97.59, 98.69, "2026-11-06"], [97.88, 99.67, "2026-11-13"], [97.84, 99.68, "2026-11-20"], [98.35, 100.46, "2026-11-27"], [99.04, 101.51, "2026-12-04"], [99.41, 101.19, "2026-12-08"]], "quad": "IMPROVING"}, {"num": 4, "name": "設備 / 測試", "en": "Equipment / Test", "n": 15, "pts": [[98.22, 99.23, "2026-11-06"], [98.43, 100.26, "2026-11-13"], [98.27, 100.17, "2026-11-20"], [98.47, 100.26, "2026-11-27"], [99.11, 101.13, "2026-12-04"], [99.56, 101.13, "2026-12-10"]], "quad": "IMPROVING"}, {"num": 5, "name": "晶圓代工", "en": "Foundry", "n": 7, "pts": [[98.46, 99.49, "2026-11-06"], [98.68, 100.76, "2026-11-13"], [98.68, 100.7, "2026-11-20"], [99.25, 101.16, "2026-11-27"], [99.95, 101.48, "2026-12-04"], [100.4, 101.06, "2026-12-09"]], "quad": "LEADING"}, {"num": 6, "name": "先進封裝", "en": "Packaging", "n": 7, "pts": [[98.43, 98.41, "2026-11-06"], [98.92, 100.03, "2026-11-13"], [98.28, 99.28, "2026-11-20"], [98.44, 99.6, "2026-11-27"], [99.08, 101.13, "2026-12-04"], [99.11, 100.53, "2026-12-09"]], "quad": "IMPROVING"}, {"num": 7, "name": "材料 / 基板", "en": "Materials / Substrate", "n": 15, "pts": [[98.2, 98.27, "2026-11-06"], [98.36, 99.53, "2026-11-13"], [97.74, 99.3, "2026-11-20"], [98.13, 100.25, "2026-11-27"], [99.31, 101.97, "2026-12-04"], [99.57, 101.14, "2026-12-10"]], "quad": "IMPROVING"}, {"num": 8, "name": "數據中心基建", "en": "Data Center Infra", "n": 19, "pts": [[97.65, 99.19, "2026-11-06"], [97.88, 99.6, "2026-11-13"], [97.9, 99.4, "2026-11-20"], [98.35, 100.47, "2026-11-27"], [98.94, 101.76, "2026-12-04"], [99.23, 101.31, "2026-12-10"]], "quad": "IMPROVING"}, {"num": 9, "name": "散熱", "en": "Cooling", "n": 9, "pts": [[97.73, 97.78, "2026-11-06"], [98.29, 99.75, "2026-11-13"], [98.08, 99.53, "2026-11-20"], [98.57, 100.47, "2026-11-27"], [99.17, 101.67, "2026-12-04"], [99.6, 101.42, "2026-12-09"]], "quad": "IMPROVING"}, {"num": 10, "name": "電力能源", "en": "Power", "n": 17, "pts": [[98.2, 99.46, "2026-11-06"], [98.94, 100.53, "2026-11-13"], [98.79, 100.3, "2026-11-20"], [99.03, 100.15, "2026-11-27"], [101.18, 102.32, "2026-12-04"], [101.43, 101.35, "2026-12-08"]], "quad": "LEADING"}, {"num": 11, "name": "雲端平台", "en": "Cloud / Neocloud", "n": 8, "pts": [[98.72, 100.11, "2026-11-06"], [98.76, 100.13, "2026-11-13"], [98.44, 99.24, "2026-11-20"], [98.54, 99.68, "2026-11-27"], [98.76, 100.43, "2026-12-04"], [99.05, 100.81, "2026-12-09"]], "quad": "IMPROVING"}, {"num": 12, "name": "基礎模型", "en": "Foundation Model*", "n": 9, "pts": [[99.48, 99.76, "2026-11-06"], [99.04, 99.48, "2026-11-13"], [98.54, 98.88, "2026-11-20"], [98.71, 99.92, "2026-11-27"], [98.63, 100.02, "2026-12-04"], [99.03, 100.72, "2026-12-09"]], "quad": "IMPROVING"}, {"num": 13, "name": "AI 軟體/平台", "en": "AI Software", "n": 14, "pts": [[98.17, 98.27, "2026-11-06"], [98.04, 98.77, "2026-11-13"], [97.93, 99.08, "2026-11-20"], [98.19, 99.84, "2026-11-27"], [98.4, 100.27, "2026-12-04"], [98.65, 100.56, "2026-12-08"]], "quad": "IMPROVING"}, {"num": 14, "name": "AI Agent", "en": "Copilot / Agent", "n": 11, "pts": [[98.96, 98.83, "2026-11-06"], [98.89, 99.55, "2026-11-13"], [98.57, 99.3, "2026-11-20"], [98.64, 99.71, "2026-11-27"], [98.42, 99.48, "2026-12-04"], [98.53, 99.9, "2026-12-08"]], "quad": "LAGGING"}, {"num": 15, "name": "機器人/自動化", "en": "Robotics", "n": 12, "pts": [[98.97, 99.6, "2026-11-06"], [99.26, 100.24, "2026-11-13"], [98.81, 99.64, "2026-11-20"], [99.49, 100.56, "2026-11-27"], [100.52, 101.73, "2026-12-04"], [101.03, 101.27, "2026-12-10"]], "quad": "LEADING"}, {"num": 16, "name": "消費應用", "en": "Consumer", "n": 15, "pts": [[101.84, 101.38, "2026-11-06"], [102.83, 101.97, "2026-11-13"], [101.93, 99.72, "2026-11-20"], [102.39, 100.54, "2026-11-27"], [102.11, 100.48, "2026-12-04"], [102.32, 100.78, "2026-12-09"]], "quad": "LEADING"}, {"num": 17, "name": "企業/垂直產業", "en": "Vertical (ETF Proxy)", "n": 11, "pts": [[100.6, 98.79, "2026-11-06"], [100.17, 98.7, "2026-11-13"], [98.86, 98.15, "2026-11-20"], [98.82, 99.12, "2026-11-27"], [99.71, 101.17, "2026-12-04"], [99.53, 100.44, "2026-12-08"]], "quad": "IMPROVING"}], "D": [{"num": 1, "name": "算力晶片", "en": "GPU / ASIC", "n": 11, "pts": [[100.33, 100.38, "2026-11-26"], [100.6, 100.67, "2026-11-27"], [101.1, 100.97, "2026-11-30"], [101.92, 101.6, "2026-12-01"], [102.11, 101.38, "2026-12-02"], [102.39, 101.31, "2026-12-03"], [101.92, 100.4, "2026-12-04"], [101.35, 99.49, "2026-12-07"], [101.0, 99.03, "2026-12-08"], [100.83, 99.0, "2026-12-09"]], "quad": "WEAKENING"}, {"num": 2, "name": "記憶體 / 儲存", "en": "HBM / DRAM / NAND", "n": 10, "pts": [[100.52, 101.36, "2026-11-27"], [101.9, 102.3, "2026-11-30"], [102.85, 102.55, "2026-12-01"], [102.95, 102.06, "2026-12-02"], [103.05, 101.69, "2026-12-03"], [102.66, 100.85, "2026-12-04"], [102.15, 99.98, "2026-12-07"], [101.78, 99.46, "2026-12-08"], [101.47, 99.19, "2026-12-09"], [101.4, 99.25, "2026-12-10"]], "quad": "WEAKENING"}, {"num": 3, "name": "網通 / 光通訊", "en": "Networking / Optics", "n": 13, "pts": [[99.71, 99.91, "2026-11-24"], [99.69, 99.87, "2026-11-25"], [100.07, 100.56, "2026-11-27"], [100.59, 101.31, "2026-11-30"], [101.22, 101.78, "2026-12-01"], [101.52, 101.64, "2026-12-02"], [101.94, 101.51, "2026-12-03"], [101.74, 100.62, "2026-12-04"], [101.41, 99.81, "2026-12-07"], [101.23, 99.44, "2026-12-08"]], "quad": "WEAKENING"}, {"num": 4, "name": "設備 / 測試", "en": "Equipment / Test", "n": 15, "pts": [[100.1, 100.34, "2026-11-27"], [100.56, 100.92, "2026-11-30"], [101.12, 101.42, "2026-12-01"], [101.36, 101.29, "2026-12-02"], [101.85, 101.37, "2026-12-03"], [101.65, 100.6, "2026-12-04"], [101.37, 99.93, "2026-12-07"], [101.27, 99.67, "2026-12-08"], [101.1, 99.49, "2026-12-09"], [101.05, 99.5, "2026-12-10"]], "quad": "WEAKENING"}, {"num": 5, "name": "晶圓代工", "en": "Foundry", "n": 7, "pts": [[100.43, 99.48, "2026-11-26"], [101.04, 100.58, "2026-11-27"], [101.6, 101.26, "2026-11-30"], [102.01, 101.64, "2026-12-01"], [102.01, 101.34, "2026-12-02"], [102.01, 101.0, "2026-12-03"], [101.62, 100.0, "2026-12-04"], [101.16, 99.09, "2026-12-07"], [100.96, 98.83, "2026-12-08"], [100.87, 98.94, "2026-12-09"]], "quad": "WEAKENING"}, {"num": 6, "name": "先進封裝", "en": "Packaging", "n": 7, "pts": [[99.28, 100.66, "2026-11-26"], [99.56, 101.03, "2026-11-27"], [100.47, 101.8, "2026-11-30"], [101.47, 102.22, "2026-12-01"], [101.53, 101.6, "2026-12-02"], [102.07, 101.5, "2026-12-03"], [101.88, 100.78, "2026-12-04"], [101.07, 99.59, "2026-12-07"], [100.54, 99.03, "2026-12-08"], [100.31, 99.0, "2026-12-09"]], "quad": "WEAKENING"}, {"num": 7, "name": "材料 / 基板", "en": "Materials / Substrate", "n": 15, "pts": [[100.13, 101.92, "2026-11-27"], [100.75, 102.41, "2026-11-30"], [101.38, 102.44, "2026-12-01"], [101.67, 101.93, "2026-12-02"], [102.38, 102.03, "2026-12-03"], [102.37, 101.3, "2026-12-04"], [101.91, 100.17, "2026-12-07"], [101.56, 99.49, "2026-12-08"], [101.29, 99.13, "2026-12-09"], [101.22, 99.15, "2026-12-10"]], "quad": "WEAKENING"}, {"num": 8, "name": "數據中心基建", "en": "Data Center Infra", "n": 19, "pts": [[100.48, 101.5, "2026-11-27"], [101.34, 101.97, "2026-11-30"], [102.28, 102.33, "2026-12-01"], [102.71, 102.08, "2026-12-02"], [103.07, 101.93, "2026-12-03"], [102.63, 100.96, "2026-12-04"], [101.91, 99.76, "2026-12-07"], [101.64, 99.32, "2026-12-08"], [101.5, 99.24, "2026-12-09"], [101.43, 99.32, "2026-12-10"]], "quad": "WEAKENING"}, {"num": 9, "name": "散熱", "en": "Cooling", "n": 9, "pts": [[100.61, 101.83, "2026-11-26"], [101.01, 101.93, "2026-11-27"], [101.71, 102.14, "2026-11-30"], [102.24, 101.98, "2026-12-01"], [102.19, 101.29, "2026-12-02"], [102.57, 101.28, "2026-12-03"], [102.25, 100.54, "2026-12-04"], [101.97, 99.97, "2026-12-07"], [101.92, 99.89, "2026-12-08"], [101.77, 99.76, "2026-12-09"]], "quad": "WEAKENING"}, {"num": 10, "name": "電力能源", "en": "Power", "n": 17, "pts": [[99.66, 99.2, "2026-11-25"], [99.69, 99.46, "2026-11-26"], [99.96, 100.0, "2026-11-27"], [100.68, 100.88, "2026-11-30"], [101.93, 102.19, "2026-12-01"], [102.58, 102.42, "2026-12-02"], [102.79, 102.11, "2026-12-03"], [102.27, 100.95, "2026-12-04"], [101.54, 99.64, "2026-12-07"], [101.12, 98.97, "2026-12-08"]], "quad": "WEAKENING"}, {"num": 11, "name": "雲端平台", "en": "Cloud / Neocloud", "n": 8, "pts": [[98.91, 99.73, "2026-11-26"], [99.33, 100.51, "2026-11-27"], [100.15, 101.5, "2026-11-30"], [100.76, 101.94, "2026-12-01"], [101.03, 101.7, "2026-12-02"], [101.51, 101.64, "2026-12-03"], [100.97, 100.43, "2026-12-04"], [100.75, 99.81, "2026-12-07"], [100.9, 99.84, "2026-12-08"], [101.08, 100.02, "2026-12-09"]], "quad": "LEADING"}, {"num": 12, "name": "基礎模型", "en": "Foundation Model*", "n": 9, "pts": [[99.12, 99.58, "2026-11-26"], [99.87, 100.85, "2026-11-27"], [100.86, 101.96, "2026-11-30"], [101.04, 101.73, "2026-12-01"], [101.13, 101.32, "2026-12-02"], [100.85, 100.49, "2026-12-03"], [100.34, 99.48, "2026-12-04"], [100.44, 99.47, "2026-12-07"], [101.16, 100.32, "2026-12-08"], [101.58, 100.76, "2026-12-09"]], "quad": "LEADING"}, {"num": 13, "name": "AI 軟體/平台", "en": "AI Software", "n": 14, "pts": [[99.25, 101.43, "2026-11-24"], [99.54, 101.58, "2026-11-25"], [99.85, 101.67, "2026-11-27"], [100.18, 101.72, "2026-11-30"], [100.45, 101.59, "2026-12-01"], [100.59, 101.25, "2026-12-02"], [100.5, 100.62, "2026-12-03"], [100.43, 100.18, "2026-12-04"], [100.26, 99.7, "2026-12-07"], [100.55, 100.12, "2026-12-08"]], "quad": "LEADING"}, {"num": 14, "name": "AI Agent", "en": "Copilot / Agent", "n": 11, "pts": [[99.21, 100.71, "2026-11-24"], [99.58, 101.26, "2026-11-25"], [99.8, 101.34, "2026-11-27"], [99.81, 100.94, "2026-11-30"], [99.75, 100.48, "2026-12-01"], [99.76, 100.22, "2026-12-02"], [99.62, 99.79, "2026-12-03"], [99.35, 99.33, "2026-12-04"], [99.26, 99.33, "2026-12-07"], [99.6, 100.08, "2026-12-08"]], "quad": "IMPROVING"}, {"num": 15, "name": "機器人/自動化", "en": "Robotics", "n": 12, "pts": [[100.53, 101.1, "2026-11-27"], [101.43, 101.91, "2026-11-30"], [102.06, 102.03, "2026-12-01"], [102.39, 101.85, "2026-12-02"], [102.51, 101.53, "2026-12-03"], [102.13, 100.58, "2026-12-04"], [101.57, 99.52, "2026-12-07"], [101.45, 99.33, "2026-12-08"], [101.33, 99.28, "2026-12-09"], [101.29, 99.41, "2026-12-10"]], "quad": "WEAKENING"}, {"num": 16, "name": "消費應用", "en": "Consumer", "n": 15, "pts": [[100.66, 100.24, "2026-11-26"], [100.75, 100.34, "2026-11-27"], [100.62, 100.1, "2026-11-30"], [100.72, 100.1, "2026-12-01"], [100.49, 99.76, "2026-12-02"], [100.04, 99.33, "2026-12-03"], [99.99, 99.41, "2026-12-04"], [100.32, 99.93, "2026-12-07"], [100.92, 100.64, "2026-12-08"], [101.09, 100.8, "2026-12-09"]], "quad": "LEADING"}, {"num": 17, "name": "企業/垂直產業", "en": "Vertical (ETF Proxy)", "n": 11, "pts": [[98.09, 99.97, "2026-11-24"], [98.5, 100.72, "2026-11-25"], [99.03, 101.58, "2026-11-27"], [99.48, 102.07, "2026-11-30"], [99.81, 102.07, "2026-12-01"], [100.18, 102.01, "2026-12-02"], [100.97, 102.43, "2026-12-03"], [101.26, 102.0, "2026-12-04"], [100.89, 100.8, "2026-12-07"], [100.79, 100.25, "2026-12-08"]], "quad": "LEADING"}]}, "meta": {"W": {"label": "週線", "n": 10, "tail": 6}, "D": {"label": "日線", "n": 20, "tail": 10}}, "quads": {"LEADING": {"zh": "領先", "c": "#0ecb81"}, "WEAKENING": {"zh": "轉弱", "c": "#f0b90b"}, "LAGGING": {"zh": "落後", "c": "#f6465a"}, "IMPROVING": {"zh": "改善", "c": "#3b82f6"}}}, mode=P.data.W&&P.data.W.length?"W":"D", sel=null;
+var svg=document.getElementById("rrgSvg"), NS="http://www.w3.org/2000/svg";
+var ORDER=["IMPROVING","LEADING","LAGGING","WEAKENING"];
+var BG={LEADING:"rgba(14,203,129,.07)",WEAKENING:"rgba(240,185,11,.07)",LAGGING:"rgba(246,70,90,.07)",IMPROVING:"rgba(59,130,246,.08)"};
+function el(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+function arrow(p){var n=p.length;if(n<2)return"";var dx=p[n-1][0]-p[n-2][0],dy=p[n-1][1]-p[n-2][1];
+  var a=Math.atan2(dy,dx)*180/Math.PI;var s=["→","↗","↑","↖","←","↙","↓","↘"];return s[((Math.round(a/45)%8)+8)%8]}
+function seg(){var h="";for(var k in P.meta){if(!(P.data[k]&&P.data[k].length))continue;
+  h+='<button data-k="'+k+'" class="'+(k==mode?"on":"")+'">'+P.meta[k].label+'</button>'}
+  var s=document.getElementById("rrgSeg");s.innerHTML=h;
+  s.querySelectorAll("button").forEach(function(b){b.onclick=function(){mode=b.dataset.k;draw()}})}
+function pick(n){sel=(sel===n)?null:n;apply()}
+function apply(){svg.classList.toggle("focus",sel!==null);
+  svg.querySelectorAll(".lay").forEach(function(g){g.classList.toggle("on",+g.dataset.n===sel)});
+  document.querySelectorAll(".rrg-it").forEach(function(r){r.classList.toggle("on",+r.dataset.n===sel)})}
+function draw(){
+  seg();var rows=P.data[mode]||[],m=P.meta[mode];
+  document.getElementById("rrgNote").textContent=m.label+" · 平滑 "+m.n+" 期 · 尾巴 "+m.tail+" 點"+(rows.length&&rows[0].pts.length?" · 截至 "+rows[0].pts[rows[0].pts.length-1][2]:"");
+  while(svg.firstChild)svg.removeChild(svg.firstChild);
+  var W=600,pad={l:46,r:14,t:14,b:40},iw=W-pad.l-pad.r,ih=W-pad.t-pad.b;
+  var ext=1.2;rows.forEach(function(r){r.pts.forEach(function(p){ext=Math.max(ext,Math.abs(p[0]-100),Math.abs(p[1]-100))})});
+  ext=Math.ceil(ext*1.12*2)/2;
+  var X=function(v){return pad.l+(v-100+ext)/(2*ext)*iw},Y=function(v){return pad.t+(100+ext-v)/(2*ext)*ih};
+  var cx=X(100),cy=Y(100);
+  [["IMPROVING",pad.l,pad.t,cx-pad.l,cy-pad.t],["LEADING",cx,pad.t,pad.l+iw-cx,cy-pad.t],
+   ["LAGGING",pad.l,cy,cx-pad.l,pad.t+ih-cy],["WEAKENING",cx,cy,pad.l+iw-cx,pad.t+ih-cy]].forEach(function(q){
+    el("rect",{x:q[1],y:q[2],width:q[3],height:q[4],fill:BG[q[0]]},svg)});
+  var lab=function(t,x,y,anc,c){var e=el("text",{x:x,y:y,"text-anchor":anc,fill:c,"font-size":15,"font-weight":700,opacity:.75},svg);e.textContent=t};
+  lab("IMPROVING 改善",pad.l+10,pad.t+24,"start",P.quads.IMPROVING.c);
+  lab("LEADING 領先",pad.l+iw-10,pad.t+24,"end",P.quads.LEADING.c);
+  lab("LAGGING 落後",pad.l+10,pad.t+ih-12,"start",P.quads.LAGGING.c);
+  lab("WEAKENING 轉弱",pad.l+iw-10,pad.t+ih-12,"end",P.quads.WEAKENING.c);
+  el("line",{x1:cx,y1:pad.t,x2:cx,y2:pad.t+ih,stroke:"#5b6270","stroke-dasharray":"5 5"},svg);
+  el("line",{x1:pad.l,y1:cy,x2:pad.l+iw,y2:cy,stroke:"#5b6270","stroke-dasharray":"5 5"},svg);
+  var step=ext>4?2:ext>2?1:0.5;
+  for(var v=-Math.floor(ext/step)*step;v<=ext+1e-9;v+=step){
+    var t=el("text",{x:X(100+v),y:pad.t+ih+16,"text-anchor":"middle",fill:"#6b7280","font-size":11},svg);t.textContent=(100+v).toFixed(step<1?1:0);
+    var t2=el("text",{x:pad.l-6,y:Y(100+v)+4,"text-anchor":"end",fill:"#6b7280","font-size":11},svg);t2.textContent=(100+v).toFixed(step<1?1:0)}
+  var ax=el("text",{x:pad.l+iw/2,y:W-6,"text-anchor":"middle",fill:"#a1a7b0","font-size":13},svg);ax.textContent="相對強度 RS-Ratio →";
+  var ay=el("text",{x:14,y:pad.t+ih/2,"text-anchor":"middle",fill:"#a1a7b0","font-size":13,transform:"rotate(-90 14 "+(pad.t+ih/2)+")"},svg);ay.textContent="相對動能 RS-Momentum →";
+  var placed=[];
+  rows.forEach(function(r){
+    var c=P.quads[r.quad].c,g=el("g",{"class":"lay","data-n":r.num},svg);
+    var d=r.pts.map(function(p,i){return(i?"L":"M")+X(p[0]).toFixed(1)+" "+Y(p[1]).toFixed(1)}).join(" ");
+    el("path",{d:d,fill:"none",stroke:c,"stroke-width":2.2,"stroke-linejoin":"round","stroke-linecap":"round",opacity:.85},g);
+    r.pts.forEach(function(p,i){var last=i==r.pts.length-1;
+      el("circle",{cx:X(p[0]),cy:Y(p[1]),r:last?7:2.8,fill:c,opacity:last?1:.55+.45*i/r.pts.length,stroke:last?"#0b0e11":"none","stroke-width":1.5},g)});
+    var h=r.pts[r.pts.length-1],hx=X(h[0]),hy=Y(h[1]),lx=hx+10,ly=hy-9;
+    for(var k=0;k<6;k++){var hit=placed.some(function(q){return Math.abs(q[0]-lx)<26&&Math.abs(q[1]-ly)<13});if(!hit)break;ly+=13}
+    if(lx>pad.l+iw-28)lx=hx-34;placed.push([lx,ly]);
+    var tl=el("text",{x:lx,y:ly,fill:c,"font-size":13,"font-weight":700},g);tl.textContent="L"+r.num;
+    var tt=el("title",{},g);tt.textContent="L"+r.num+" "+r.name+" ("+r.en+")\nRS-Ratio "+h[0].toFixed(2)+" · RS-Mom "+h[1].toFixed(2)+"\n"+r.n+" 隻股票 · "+h[2];
+    el("circle",{cx:hx,cy:hy,r:16,fill:"transparent"},g);
+    g.addEventListener("click",function(){pick(r.num)})});
+  var L=document.getElementById("rrgList"),html="";
+  ORDER.forEach(function(q){var qs=rows.filter(function(r){return r.quad==q}).sort(function(a,b){
+      var A=a.pts[a.pts.length-1],B=b.pts[b.pts.length-1];return (B[0]+B[1])-(A[0]+A[1])});
+    html+='<div class="rrg-q" style="--qc:'+P.quads[q].c+'"><h4>'+q+'<small>'+P.quads[q].zh+' · '+qs.length+' 層</small></h4>';
+    if(!qs.length)html+='<div class="rrg-empty">—</div>';
+    qs.forEach(function(r){var h=r.pts[r.pts.length-1];
+      html+='<div class="rrg-it" data-n="'+r.num+'"><b>L'+r.num+'</b><span>'+r.name+'</span><em>'+h[0].toFixed(1)+' / '+h[1].toFixed(1)+'</em><i>'+arrow(r.pts)+'</i></div>'});
+    html+='</div>'});
+  L.innerHTML=html;
+  L.querySelectorAll(".rrg-it").forEach(function(it){it.onclick=function(){pick(+it.dataset.n)}});
+  apply()}
+draw()})();
+</script>
+
+
+<h2>17 層供應鏈 × 資金流向<small>追蹤 184 隻 · 層內按動能由強到弱排 · 數據更新日:2026-12-09 · TradingView 2026-12-09 (184 隻) · 燈號 = 層內股票平均分 (>50MA / >20MA / RS 強 / 當日升,各 1 分) · RS = TradingView RS 3M rating,≥70 算強 (184 隻);其餘為 20日 vs SPY</small></h2>
+
+        <div class="layer">
+          <div class="spine" style="background:#6d28d9"><b>1</b></div>
+          <div class="lmeta"><div class="lname">算力晶片</div><div class="len">GPU / ASIC</div></div>
+          <div class="chips"><span class="chip" title="動能 3/4"><b>3443.TW</b><i>創意</i><em class="g">+4.8%</em><u class="g" title="RS Rating">RS 94</u></span><span class="chip" title="動能 3/4"><b>3661.TW</b><i>世芯-KY</i><em class="r">-2.4%</em><u class="g" title="RS Rating">RS 91</u></span><span class="chip" title="動能 2/4"><b>MRVL</b><i>Marvell</i><em class="g">+4.8%</em><u class="r" title="RS Rating">RS 9</u></span><span class="chip" title="動能 2/4"><b>CBRS</b><i>Cerebras</i><em class="g">+10.2%</em><u class="r" title="RS Rating">RS 4</u></span><span class="chip weak" title="動能 1/4"><b>QCOM</b><i>高通</i><em class="g">+2.7%</em><u class="r" title="RS Rating">RS 45</u></span><span class="chip weak" title="動能 1/4"><b>AVGO</b><i>博通</i><em class="g">+1.4%</em><u class="r" title="RS Rating">RS 31</u></span><span class="chip weak" title="動能 1/4"><b>AMD</b><i>AMD</i><em class="g">+4.5%</em><u class="r" title="RS Rating">RS 27</u></span><span class="chip weak" title="動能 1/4"><b>ARM</b><i>Arm</i><em class="g">+5.0%</em><u class="r" title="RS Rating">RS 7</u></span><span class="chip weak" title="動能 1/4"><b>NVDA</b><i>NVIDIA</i><em class="g">+2.3%</em><u class="r" title="RS Rating">RS 5</u></span><span class="chip weak" title="動能 1/4"><b>INTC</b><i>Intel</i><em class="g">+4.0%</em><u class="r" title="RS Rating">RS 4</u></span><span class="chip weak" title="動能 0/4"><b>2454.TW</b><i>聯發科</i><em class="r">-4.5%</em><u class="r" title="RS Rating">RS 35</u></span></div>
+          <div class="llight"><span class="dot" style="background:#f6465a"></span>
+            <span style="color:#f6465a">轉弱</span><small>1.5/4</small></div>
+        </div>
+        <div class="layer">
+          <div class="spine" style="background:#7c3aed"><b>2</b></div>
+          <div class="lmeta"><div class="lname">記憶體 / 儲存</div><div class="len">HBM / DRAM / NAND</div></div>
+          <div class="chips"><span class="chip" title="動能 2/4"><b>MU</b><i>美光</i><em class="g">+11.1%</em><u class="r" title="RS Rating">RS 13</u></span><span class="chip" title="動能 2/4"><b>005930.KS</b><i>三星電子</i><em class="g">+3.7%</em><u class="r" title="RS Rating">RS 12</u></span><span class="chip" title="動能 2/4"><b>000660.KS</b><i>SK海力士</i><em class="g">+4.2%</em><u class="r" title="RS Rating">RS 11</u></span><span class="chip" title="動能 2/4"><b>WDC</b><i>威騰</i><em class="g">+5.6%</em><u class="r" title="RS Rating">RS 9</u></span><span class="chip" title="動能 2/4"><b>STX</b><i>希捷</i><em class="g">+4.7%</em><u class="r" title="RS Rating">RS 6</u></span><span class="chip" title="動能 2/4"><b>285A.T</b><i>鎧俠</i><em class="g">+7.1%</em><u class="r" title="RS Rating">RS 1</u></span><span class="chip weak" title="動能 1/4"><b>8299.TWO</b><i>群聯</i><em class="r">-0.9%</em><u class="r" title="RS Rating">RS 34</u></span><span class="chip weak" title="動能 1/4"><b>SIMO</b><i>慧榮</i><em class="g">+4.8%</em><u class="r" title="RS Rating">RS 4</u></span><span class="chip weak" title="動能 1/4"><b>SNDK</b><i>SanDisk</i><em class="g">+4.3%</em><u class="r" title="RS Rating">RS 1</u></span><span class="chip weak" title="動能 0/4"><b>2408.TW</b><i>南亞科</i><em class="r">-4.3%</em><u class="r" title="RS Rating">RS 8</u></span></div>
+          <div class="llight"><span class="dot" style="background:#f6465a"></span>
+            <span style="color:#f6465a">轉弱</span><small>1.5/4</small></div>
+        </div>
+        <div class="layer">
+          <div class="spine" style="background:#8b5cf6"><b>3</b></div>
+          <div class="lmeta"><div class="lname">網通 / 光通訊</div><div class="len">Networking / Optics</div></div>
+          <div class="chips"><span class="chip" title="動能 4/4"><b>CSCO</b><i>思科</i><em class="g">+3.0%</em><u class="g" title="RS Rating">RS 80</u></span><span class="chip" title="動能 3/4"><b>ANET</b><i>Arista</i><em class="g">+0.7%</em><u class="r" title="RS Rating">RS 69</u></span><span class="chip" title="動能 2/4"><b>FN</b><i>Fabrinet</i><em class="g">+8.0%</em><u class="r" title="RS Rating">RS 22</u></span><span class="chip" title="動能 2/4"><b>COHR</b><i>Coherent</i><em class="g">+4.5%</em><u class="r" title="RS Rating">RS 20</u></span><span class="chip" title="動能 2/4"><b>MRVL</b><i>Marvell</i><em class="g">+4.8%</em><u class="r" title="RS Rating">RS 9</u></span><span class="chip" title="動能 2/4"><b>LITE</b><i>Lumentum</i><em class="g">+4.6%</em><u class="r" title="RS Rating">RS 5</u></span><span class="chip weak" title="動能 1/4"><b>AVGO</b><i>博通</i><em class="g">+1.4%</em><u class="r" title="RS Rating">RS 31</u></span><span class="chip weak" title="動能 1/4"><b>HPE</b><i>慧與</i><em class="r">-0.1%</em><u class="r" title="RS Rating">RS 21</u></span><span class="chip weak" title="動能 1/4"><b>CIEN</b><i>Ciena</i><em class="g">+0.2%</em><u class="r" title="RS Rating">RS 18</u></span><span class="chip weak" title="動能 1/4"><b>ALAB</b><i>Astera Labs</i><em class="g">+6.1%</em><u class="r" title="RS Rating">RS 8</u></span><span class="chip weak" title="動能 1/4"><b>GLW</b><i>康寧</i><em class="g">+1.6%</em><u class="r" title="RS Rating">RS 8</u></span><span class="chip weak" title="動能 1/4"><b>CRDO</b><i>Credo</i><em class="g">+3.7%</em><u class="r" title="RS Rating">RS 5</u></span><span class="chip weak" title="動能 1/4"><b>AAOI</b><i>應用光電</i><em class="g">+5.1%</em><u class="r" title="RS Rating">RS 1</u></span></div>
+          <div class="llight"><span class="dot" style="background:#f0b90b"></span>
+            <span style="color:#f0b90b">中性</span><small>1.7/4</small></div>
+        </div>
+        <div class="layer">
+          <div class="spine" style="background:#a855f7"><b>4</b></div>
+          <div class="lmeta"><div class="lname">設備 / 測試</div><div class="len">Equipment / Test</div></div>
+          <div class="chips"><span class="chip" title="動能 2/4"><b>6146.T</b><i>Disco</i><em class="g">+1.4%</em><u class="r" title="RS Rating">RS 20</u></span><span class="chip" title="動能 2/4"><b>6857.T</b><i>愛德萬測試</i><em class="g">+3.2%</em><u class="r" title="RS Rating">RS 18</u></span><span class="chip weak" title="動能 1/4"><b>KLAC</b><i>KLA</i><em class="g">+2.8%</em><u class="r" title="RS Rating">RS 20</u></span><span class="chip weak" title="動能 1/4"><b>AMAT</b><i>應用材料</i><em class="g">+3.0%</em><u class="r" title="RS Rating">RS 11</u></span><span class="chip weak" title="動能 1/4"><b>FORM</b><i>FormFactor</i><em class="g">+1.9%</em><u class="r" title="RS Rating">RS 11</u></span><span class="chip weak" title="動能 1/4"><b>8035.T</b><i>東京威力</i><em class="g">+1.1%</em><u class="r" title="RS Rating">RS 10</u></span><span class="chip weak" title="動能 1/4"><b>ONTO</b><i>Onto</i><em class="g">+0.9%</em><u class="r" title="RS Rating">RS 8</u></span><span class="chip weak" title="動能 1/4"><b>LRCX</b><i>Lam</i><em class="g">+1.5%</em><u class="r" title="RS Rating">RS 7</u></span><span class="chip weak" title="動能 1/4"><b>AEHR</b><i>Aehr Test</i><em class="g">+7.7%</em><u class="r" title="RS Rating">RS 2</u></span><span class="chip weak" title="動能 1/4"><b>7735.T</b><i>SCREEN</i><em class="g">+1.2%</em><u class="r" title="RS Rating">RS 1</u></span><span class="chip weak" title="動能 0/4"><b>NVMI</b><i>Nova</i><em class="r">-4.8%</em><u class="r" title="RS Rating">RS 24</u></span><span class="chip weak" title="動能 0/4"><b>ASML</b><i>ASML</i><em class="r">-1.5%</em><u class="r" title="RS Rating">RS 16</u></span><span class="chip weak" title="動能 0/4"><b>ASM.AS</b><i>ASM Int'l</i><em class="r">-2.3%</em><u class="r" title="RS Rating">RS 11</u></span><span class="chip weak" title="動能 0/4"><b>BESI.AS</b><i>BE Semi</i><em class="r">-3.5%</em><u class="r" title="RS Rating">RS 10</u></span><span class="chip weak" title="動能 0/4"><b>CAMT</b><i>Camtek</i><em class="r">-8.8%</em><u class="r" title="RS Rating">RS 5</u></span></div>
+          <div class="llight"><span class="dot" style="background:#f6465a"></span>
+            <span style="color:#f6465a">轉弱</span><small>0.8/4</small></div>
+        </div>
+        <div class="layer">
+          <div class="spine" style="background:#c026d3"><b>5</b></div>
+          <div class="lmeta"><div class="lname">晶圓代工</div><div class="len">Foundry</div></div>
+          <div class="chips"><span class="chip" title="動能 3/4"><b>0981.HK</b><i>中芯國際</i><em class="g">+0.2%</em><u class="r" title="RS Rating">RS 37</u></span><span class="chip" title="動能 3/4"><b>1347.HK</b><i>華虹半導體</i><em class="g">+0.7%</em><u class="r" title="RS Rating">RS 22</u></span><span class="chip weak" title="動能 1/4"><b>GFS</b><i>格芯</i><em class="g">+3.6%</em><u class="r" title="RS Rating">RS 28</u></span><span class="chip weak" title="動能 1/4"><b>TSM</b><i>台積電ADR</i><em class="g">+1.1%</em><u class="r" title="RS Rating">RS 19</u></span><span class="chip weak" title="動能 1/4"><b>UMC</b><i>聯電ADR</i><em class="g">+2.2%</em><u class="r" title="RS Rating">RS 6</u></span><span class="chip weak" title="動能 1/4"><b>TSEM</b><i>Tower Semi</i><em class="g">+3.8%</em><u class="r" title="RS Rating">RS 6</u></span><span class="chip weak" title="動能 0/4"><b>2330.TW</b><i>台積電</i><em class="r">-0.5%</em><u class="r" title="RS Rating">RS 54</u></span></div>
+          <div class="llight"><span class="dot" style="background:#f6465a"></span>
+            <span style="color:#f6465a">轉弱</span><small>1.4/4</small></div>
+        </div>
+        <div class="layer">
+          <div class="spine" style="background:#d946ef"><b>6</b></div>
+          <div class="lmeta"><div class="lname">先進封裝</div><div class="len">Packaging</div></div>
+          <div class="chips"><span class="chip" title="動能 2/4"><b>ASX</b><i>日月光ADR</i><em class="g">+2.8%</em><u class="r" title="RS Rating">RS 21</u></span><span class="chip weak" title="動能 1/4"><b>3374.TWO</b><i>精材</i><em class="g">+4.2%</em><u class="r" title="RS Rating">RS 17</u></span><span class="chip weak" title="動能 1/4"><b>6510.TWO</b><i>精測</i><em class="g">+6.4%</em><u class="r" title="RS Rating">RS 14</u></span><span class="chip weak" title="動能 1/4"><b>AMKR</b><i>Amkor</i><em class="g">+1.5%</em><u class="r" title="RS Rating">RS 7</u></span><span class="chip weak" title="動能 0/4"><b>3711.TW</b><i>日月光</i><em class="r">-2.0%</em><u class="r" title="RS Rating">RS 43</u></span><span class="chip weak" title="動能 0/4"><b>2449.TW</b><i>京元電</i><em class="g">+0.0%</em><u class="r" title="RS Rating">RS 13</u></span><span class="chip weak" title="動能 0/4"><b>BESI.AS</b><i>BE Semi</i><em class="r">-3.5%</em><u class="r" title="RS Rating">RS 10</u></span></div>
+          <div class="llight"><span class="dot" style="background:#f6465a"></span>
+            <span style="color:#f6465a">轉弱</span><small>0.7/4</small></div>
+        </div>
+        <div class="layer">
+          <div class="spine" style="background:#db2777"><b>7</b></div>
+          <div class="lmeta"><div class="lname">材料 / 基板</div><div class="len">Materials / Substrate</div></div>
+          <div class="chips"><span class="chip" title="動能 4/4"><b>DD</b><i>杜邦</i><em class="g">+2.2%</em><u class="g" title="RS Rating">RS 92</u></span><span class="chip" title="動能 3/4"><b>4901.T</b><i>富士軟片</i><em class="r">-0.0%</em><u class="g" title="RS Rating">RS 93</u></span><span class="chip" title="動能 3/4"><b>LIN</b><i>林德</i><em class="g">+0.5%</em><u class="g" title="RS Rating">RS 81</u></span><span class="chip" title="動能 3/4"><b>ENTG</b><i>Entegris</i><em class="g">+0.1%</em><u class="g" title="RS Rating">RS 75</u></span><span class="chip" title="動能 3/4"><b>4063.T</b><i>信越化學</i><em class="g">+1.9%</em><u class="r" title="RS Rating">RS 67</u></span><span class="chip" title="動能 3/4"><b>4004.T</b><i>Resonac</i><em class="g">+5.3%</em><u class="r" title="RS Rating">RS 44</u></span><span class="chip" title="動能 2/4"><b>APD</b><i>空氣化工</i><em class="r">-0.5%</em><u class="g" title="RS Rating">RS 72</u></span><span class="chip" title="動能 2/4"><b>6488.TWO</b><i>環球晶</i><em class="g">+4.2%</em><u class="r" title="RS Rating">RS 9</u></span><span class="chip" title="動能 2/4"><b>3436.T</b><i>SUMCO</i><em class="g">+3.2%</em><u class="r" title="RS Rating">RS 8</u></span><span class="chip" title="動能 2/4"><b>4062.T</b><i>IBIDEN</i><em class="g">+5.7%</em><u class="r" title="RS Rating">RS 1</u></span><span class="chip weak" title="動能 1/4"><b>CBT</b><i>Cabot</i><em class="g">+1.3%</em><u class="r" title="RS Rating">RS 39</u></span><span class="chip weak" title="動能 1/4"><b>2383.TW</b><i>台光電</i><em class="r">-1.6%</em><u class="r" title="RS Rating">RS 22</u></span><span class="chip weak" title="動能 0/4"><b>3037.TW</b><i>欣興</i><em class="r">-1.0%</em><u class="r" title="RS Rating">RS 14</u></span><span class="chip weak" title="動能 0/4"><b>8046.TW</b><i>南電</i><em class="r">-2.1%</em><u class="r" title="RS Rating">RS 6</u></span><span class="chip weak" title="動能 0/4"><b>6274.TWO</b><i>台燿</i><em class="r">-6.1%</em><u class="r" title="RS Rating">RS 2</u></span></div>
+          <div class="llight"><span class="dot" style="background:#f0b90b"></span>
+            <span style="color:#f0b90b">中性</span><small>1.9/4</small></div>
+        </div>
+        <div class="layer">
+          <div class="spine" style="background:#e11d48"><b>8</b></div>
+          <div class="lmeta"><div class="lname">數據中心基建</div><div class="len">Data Center Infra</div></div>
+          <div class="chips"><span class="chip" title="動能 4/4"><b>6501.T</b><i>日立</i><em class="g">+0.6%</em><u class="g" title="RS Rating">RS 81</u></span><span class="chip" title="動能 3/4"><b>EQIX</b><i>Equinix</i><em class="g">+2.2%</em><u class="r" title="RS Rating">RS 54</u></span><span class="chip" title="動能 2/4"><b>DELL</b><i>Dell</i><em class="g">+3.5%</em><u class="r" title="RS Rating">RS 9</u></span><span class="chip weak" title="動能 1/4"><b>2382.TW</b><i>廣達</i><em class="g">+0.8%</em><u class="r" title="RS Rating">RS 37</u></span><span class="chip weak" title="動能 1/4"><b>DLR</b><i>Digital Realty</i><em class="g">+2.4%</em><u class="r" title="RS Rating">RS 36</u></span><span class="chip weak" title="動能 1/4"><b>SU.PA</b><i>施耐德</i><em class="g">+1.3%</em><u class="r" title="RS Rating">RS 29</u></span><span class="chip weak" title="動能 1/4"><b>ETN</b><i>伊頓</i><em class="g">+2.3%</em><u class="r" title="RS Rating">RS 21</u></span><span class="chip weak" title="動能 1/4"><b>HPE</b><i>慧與</i><em class="r">-0.1%</em><u class="r" title="RS Rating">RS 21</u></span><span class="chip weak" title="動能 1/4"><b>VRT</b><i>Vertiv</i><em class="g">+3.5%</em><u class="r" title="RS Rating">RS 11</u></span><span class="chip weak" title="動能 1/4"><b>0992.HK</b><i>聯想</i><em class="r">-1.2%</em><u class="r" title="RS Rating">RS 9</u></span><span class="chip weak" title="動能 1/4"><b>SMCI</b><i>美超微</i><em class="g">+6.8%</em><u class="r" title="RS Rating">RS 7</u></span><span class="chip weak" title="動能 1/4"><b>CRWV</b><i>CoreWeave</i><em class="g">+4.6%</em><u class="r" title="RS Rating">RS 3</u></span><span class="chip weak" title="動能 1/4"><b>APLD</b><i>Applied Digital</i><em class="g">+1.0%</em><u class="r" title="RS Rating">RS 2</u></span><span class="chip weak" title="動能 1/4"><b>NBIS</b><i>Nebius</i><em class="g">+8.2%</em><u class="r" title="RS Rating">RS 1</u></span><span class="chip weak" title="動能 1/4"><b>IREN</b><i>IREN</i><em class="g">+7.0%</em><u class="r" title="RS Rating">RS 1</u></span><span class="chip weak" title="動能 0/4"><b>2317.TW</b><i>鴻海</i><em class="r">-0.7%</em><u class="r" title="RS Rating">RS 52</u></span><span class="chip weak" title="動能 0/4"><b>3231.TW</b><i>緯創</i><em class="r">-2.2%</em><u class="r" title="RS Rating">RS 42</u></span><span class="chip weak" title="動能 0/4"><b>2376.TW</b><i>技嘉</i><em class="r">-0.2%</em><u class="r" title="RS Rating">RS 18</u></span><span class="chip weak" title="動能 0/4"><b>6669.TW</b><i>緯穎</i><em class="r">-1.3%</em><u class="r" title="RS Rating">RS 11</u></span></div>
+          <div class="llight"><span class="dot" style="background:#f6465a"></span>
+            <span style="color:#f6465a">轉弱</span><small>1.1/4</small></div>
+        </div>
+        <div class="layer">
+          <div class="spine" style="background:#f43f5e"><b>9</b></div>
+          <div class="lmeta"><div class="lname">散熱</div><div class="len">Cooling</div></div>
+          <div class="chips"><span class="chip" title="動能 4/4"><b>MOD</b><i>Modine</i><em class="g">+22.7%</em><u class="g" title="RS Rating">RS 98</u></span><span class="chip" title="動能 3/4"><b>MTRS.ST</b><i>Munters</i><em class="g">+5.6%</em><u class="r" title="RS Rating">RS 38</u></span><span class="chip" title="動能 2/4"><b>SPXC</b><i>SPX Tech</i><em class="g">+3.0%</em><u class="r" title="RS Rating">RS 16</u></span><span class="chip" title="動能 2/4"><b>3324.TWO</b><i>雙鴻</i><em class="g">+4.9%</em><u class="r" title="RS Rating">RS 13</u></span><span class="chip" title="動能 2/4"><b>NVT</b><i>nVent</i><em class="g">+4.2%</em><u class="r" title="RS Rating">RS 12</u></span><span class="chip weak" title="動能 1/4"><b>2421.TW</b><i>建準</i><em class="g">+0.4%</em><u class="r" title="RS Rating">RS 23</u></span><span class="chip weak" title="動能 0/4"><b>3653.TW</b><i>健策</i><em class="r">-4.9%</em><u class="r" title="RS Rating">RS 40</u></span><span class="chip weak" title="動能 0/4"><b>3017.TW</b><i>奇鋐</i><em class="r">-2.7%</em><u class="r" title="RS Rating">RS 25</u></span><span class="chip weak" title="動能 0/4"><b>2308.TW</b><i>台達電</i><em class="r">-3.3%</em><u class="r" title="RS Rating">RS 5</u></span></div>
+          <div class="llight"><span class="dot" style="background:#f6465a"></span>
+            <span style="color:#f6465a">轉弱</span><small>1.6/4</small></div>
+        </div>
+        <div class="layer">
+          <div class="spine" style="background:#f97316"><b>10</b></div>
+          <div class="lmeta"><div class="lname">電力能源</div><div class="len">Power</div></div>
+          <div class="chips"><span class="chip" title="動能 4/4"><b>TLN</b><i>Talen</i><em class="g">+3.6%</em><u class="g" title="RS Rating">RS 89</u></span><span class="chip" title="動能 4/4"><b>PWR</b><i>Quanta</i><em class="g">+3.1%</em><u class="g" title="RS Rating">RS 70</u></span><span class="chip" title="動能 3/4"><b>KMI</b><i>Kinder Morgan</i><em class="r">-1.1%</em><u class="g" title="RS Rating">RS 70</u></span><span class="chip" title="動能 3/4"><b>POWL</b><i>Powell</i><em class="g">+5.2%</em><u class="r" title="RS Rating">RS 48</u></span><span class="chip" title="動能 3/4"><b>BWXT</b><i>BWX Tech</i><em class="g">+2.9%</em><u class="r" title="RS Rating">RS 30</u></span><span class="chip" title="動能 2/4"><b>HUBB</b><i>Hubbell</i><em class="g">+2.1%</em><u class="r" title="RS Rating">RS 57</u></span><span class="chip" title="動能 2/4"><b>WMB</b><i>Williams</i><em class="r">-0.3%</em><u class="r" title="RS Rating">RS 56</u></span><span class="chip" title="動能 2/4"><b>VST</b><i>Vistra</i><em class="g">+4.6%</em><u class="r" title="RS Rating">RS 38</u></span><span class="chip" title="動能 2/4"><b>CMI</b><i>Cummins</i><em class="g">+1.1%</em><u class="r" title="RS Rating">RS 19</u></span><span class="chip" title="動能 2/4"><b>ENR.DE</b><i>西門子能源</i><em class="g">+1.8%</em><u class="r" title="RS Rating">RS 18</u></span><span class="chip" title="動能 2/4"><b>BE</b><i>Bloom Energy</i><em class="g">+2.6%</em><u class="r" title="RS Rating">RS 13</u></span><span class="chip weak" title="動能 1/4"><b>NEE</b><i>NextEra</i><em class="r">-0.6%</em><u class="r" title="RS Rating">RS 68</u></span><span class="chip weak" title="動能 1/4"><b>CEG</b><i>Constellation</i><em class="g">+0.9%</em><u class="r" title="RS Rating">RS 23</u></span><span class="chip weak" title="動能 1/4"><b>GEV</b><i>GE Vernova</i><em class="g">+0.3%</em><u class="r" title="RS Rating">RS 18</u></span><span class="chip weak" title="動能 1/4"><b>OKLO</b><i>Oklo</i><em class="g">+3.2%</em><u class="r" title="RS Rating">RS 2</u></span><span class="chip weak" title="動能 1/4"><b>XE</b><i>X-energy</i><em class="g">+5.1%</em><u class="r" title="RS Rating">RS 2</u></span><span class="chip weak" title="動能 0/4"><b>SMR</b><i>NuScale</i><em class="r">-4.7%</em><u class="r" title="RS Rating">RS 1</u></span></div>
+          <div class="llight"><span class="dot" style="background:#f0b90b"></span>
+            <span style="color:#f0b90b">中性</span><small>2.0/4</small></div>
+        </div>
+        <div class="layer">
+          <div class="spine" style="background:#f59e0b"><b>11</b></div>
+          <div class="lmeta"><div class="lname">雲端平台</div><div class="len">Cloud / Neocloud</div></div>
+          <div class="chips"><span class="chip weak" title="動能 1/4"><b>AMZN</b><i>亞馬遜</i><em class="r">-0.7%</em><u class="r" title="RS Rating">RS 69</u></span><span class="chip weak" title="動能 1/4"><b>9988.HK</b><i>阿里巴巴</i><em class="g">+0.0%</em><u class="r" title="RS Rating">RS 36</u></span><span class="chip weak" title="動能 1/4"><b>ORCL</b><i>甲骨文</i><em class="g">+2.2%</em><u class="r" title="RS Rating">RS 6</u></span><span class="chip weak" title="動能 1/4"><b>CRWV</b><i>CoreWeave</i><em class="g">+4.6%</em><u class="r" title="RS Rating">RS 3</u></span><span class="chip weak" title="動能 1/4"><b>NBIS</b><i>Nebius</i><em class="g">+8.2%</em><u class="r" title="RS Rating">RS 1</u></span><span class="chip weak" title="動能 0/4"><b>MSFT</b><i>微軟</i><em class="r">-4.0%</em><u class="r" title="RS Rating">RS 45</u></span><span class="chip weak" title="動能 0/4"><b>0700.HK</b><i>騰訊</i><em class="r">-0.5%</em><u class="r" title="RS Rating">RS 37</u></span><span class="chip weak" title="動能 0/4"><b>GOOGL</b><i>Google</i><em class="r">-0.7%</em><u class="r" title="RS Rating">RS 27</u></span></div>
+          <div class="llight"><span class="dot" style="background:#f6465a"></span>
+            <span style="color:#f6465a">轉弱</span><small>0.6/4</small></div>
+        </div>
+        <div class="layer">
+          <div class="spine" style="background:#eab308"><b>12</b></div>
+          <div class="lmeta"><div class="lname">基礎模型</div><div class="len">Foundation Model*</div></div>
+          <div class="chips"><span class="chip" title="動能 2/4"><b>ANT</b><i>Anthropic</i><em class="g">+1.4%</em><u class="g" title="RS Rating">RS 74</u></span><span class="chip" title="動能 2/4"><b>SPCX</b><i>SpaceX/xAI</i><em class="g">+2.1%</em><u class="r" title="RS Rating">RS 49</u></span><span class="chip" title="動能 2/4"><b>6682.HK</b><i>第四範式</i><em class="g">+1.8%</em><u class="r" title="RS Rating">RS 23</u></span><span class="chip weak" title="動能 1/4"><b>AMZN</b><i>亞馬遜</i><em class="r">-0.7%</em><u class="r" title="RS Rating">RS 69</u></span><span class="chip weak" title="動能 1/4"><b>META</b><i>Meta</i><em class="r">-1.4%</em><u class="r" title="RS Rating">RS 61</u></span><span class="chip weak" title="動能 1/4"><b>NVDA</b><i>NVIDIA</i><em class="g">+2.3%</em><u class="r" title="RS Rating">RS 5</u></span><span class="chip weak" title="動能 0/4"><b>MSFT</b><i>微軟</i><em class="r">-4.0%</em><u class="r" title="RS Rating">RS 45</u></span><span class="chip weak" title="動能 0/4"><b>0020.HK</b><i>商湯</i><em class="r">-1.5%</em><u class="r" title="RS Rating">RS 29</u></span><span class="chip weak" title="動能 0/4"><b>GOOGL</b><i>Google</i><em class="r">-0.7%</em><u class="r" title="RS Rating">RS 27</u></span><span class="chip weak" title="動能 0/4"><b>9888.HK</b><i>百度</i><em class="r">-0.2%</em><u class="r" title="RS Rating">RS 20</u></span></div>
+          <div class="llight"><span class="dot" style="background:#f6465a"></span>
+            <span style="color:#f6465a">轉弱</span><small>0.9/4</small></div>
+        </div>
+        <div class="layer">
+          <div class="spine" style="background:#84cc16"><b>13</b></div>
+          <div class="lmeta"><div class="lname">AI 軟體/平台</div><div class="len">AI Software</div></div>
+          <div class="chips"><span class="chip" title="動能 4/4"><b>PLTR</b><i>Palantir</i><em class="g">+2.2%</em><u class="g" title="RS Rating">RS 82</u></span><span class="chip" title="動能 3/4"><b>PANW</b><i>Palo Alto</i><em class="r">-3.2%</em><u class="g" title="RS Rating">RS 96</u></span><span class="chip" title="動能 3/4"><b>CRWD</b><i>CrowdStrike</i><em class="r">-4.2%</em><u class="g" title="RS Rating">RS 89</u></span><span class="chip" title="動能 3/4"><b>GTLB</b><i>GitLab</i><em class="r">-7.8%</em><u class="g" title="RS Rating">RS 83</u></span><span class="chip weak" title="動能 1/4"><b>ESTC</b><i>Elastic</i><em class="r">-1.4%</em><u class="r" title="RS Rating">RS 55</u></span><span class="chip weak" title="動能 1/4"><b>SNOW</b><i>Snowflake</i><em class="r">-2.0%</em><u class="r" title="RS Rating">RS 33</u></span><span class="chip weak" title="動能 1/4"><b>DDOG</b><i>Datadog</i><em class="r">-2.1%</em><u class="r" title="RS Rating">RS 23</u></span><span class="chip weak" title="動能 1/4"><b>MDB</b><i>MongoDB</i><em class="g">+0.8%</em><u class="r" title="RS Rating">RS 14</u></span><span class="chip weak" title="動能 1/4"><b>ORCL</b><i>甲骨文</i><em class="g">+2.2%</em><u class="r" title="RS Rating">RS 6</u></span><span class="chip weak" title="動能 0/4"><b>SAP</b><i>SAP</i><em class="r">-0.8%</em><u class="r" title="RS Rating">RS 63</u></span><span class="chip weak" title="動能 0/4"><b>TEAM</b><i>Atlassian</i><em class="r">-4.3%</em><u class="r" title="RS Rating">RS 15</u></span><span class="chip weak" title="動能 0/4"><b>CRM</b><i>Salesforce</i><em class="r">-4.7%</em><u class="r" title="RS Rating">RS 11</u></span><span class="chip weak" title="動能 0/4"><b>NOW</b><i>ServiceNow</i><em class="r">-2.5%</em><u class="r" title="RS Rating">RS 7</u></span><span class="chip weak" title="動能 0/4"><b>AI</b><i>C3.ai</i><em class="r">-3.4%</em><u class="r" title="RS Rating">RS 4</u></span></div>
+          <div class="llight"><span class="dot" style="background:#f6465a"></span>
+            <span style="color:#f6465a">轉弱</span><small>1.3/4</small></div>
+        </div>
+        <div class="layer">
+          <div class="spine" style="background:#22c55e"><b>14</b></div>
+          <div class="lmeta"><div class="lname">AI Agent</div><div class="len">Copilot / Agent</div></div>
+          <div class="chips"><span class="chip" title="動能 3/4"><b>IBM</b><i>IBM</i><em class="r">-0.9%</em><u class="g" title="RS Rating">RS 88</u></span><span class="chip" title="動能 2/4"><b>ANT</b><i>Anthropic</i><em class="g">+1.4%</em><u class="g" title="RS Rating">RS 74</u></span><span class="chip" title="動能 2/4"><b>SPCX</b><i>SpaceX/xAI</i><em class="g">+2.1%</em><u class="r" title="RS Rating">RS 49</u></span><span class="chip weak" title="動能 1/4"><b>ORCL</b><i>甲骨文</i><em class="g">+2.2%</em><u class="r" title="RS Rating">RS 6</u></span><span class="chip weak" title="動能 0/4"><b>MSFT</b><i>微軟</i><em class="r">-4.0%</em><u class="r" title="RS Rating">RS 45</u></span><span class="chip weak" title="動能 0/4"><b>WDAY</b><i>Workday</i><em class="r">-2.4%</em><u class="r" title="RS Rating">RS 42</u></span><span class="chip weak" title="動能 0/4"><b>GOOGL</b><i>Google</i><em class="r">-0.7%</em><u class="r" title="RS Rating">RS 27</u></span><span class="chip weak" title="動能 0/4"><b>TWLO</b><i>Twilio</i><em class="r">-1.9%</em><u class="r" title="RS Rating">RS 19</u></span><span class="chip weak" title="動能 0/4"><b>HUBS</b><i>HubSpot</i><em class="r">-5.3%</em><u class="r" title="RS Rating">RS 16</u></span><span class="chip weak" title="動能 0/4"><b>PATH</b><i>UiPath</i><em class="r">-5.4%</em><u class="r" title="RS Rating">RS 12</u></span><span class="chip weak" title="動能 0/4"><b>CRM</b><i>Salesforce</i><em class="r">-4.7%</em><u class="r" title="RS Rating">RS 11</u></span><span class="chip weak" title="動能 0/4"><b>NOW</b><i>ServiceNow</i><em class="r">-2.5%</em><u class="r" title="RS Rating">RS 7</u></span></div>
+          <div class="llight"><span class="dot" style="background:#f6465a"></span>
+            <span style="color:#f6465a">轉弱</span><small>0.7/4</small></div>
+        </div>
+        <div class="layer">
+          <div class="spine" style="background:#14b8a6"><b>15</b></div>
+          <div class="lmeta"><div class="lname">機器人/自動化</div><div class="len">Robotics</div></div>
+          <div class="chips"><span class="chip" title="動能 3/4"><b>6954.T</b><i>發那科</i><em class="g">+1.0%</em><u class="r" title="RS Rating">RS 59</u></span><span class="chip" title="動能 2/4"><b>ROK</b><i>Rockwell</i><em class="g">+1.3%</em><u class="r" title="RS Rating">RS 47</u></span><span class="chip" title="動能 2/4"><b>ABBN.SW</b><i>ABB</i><em class="g">+0.6%</em><u class="r" title="RS Rating">RS 29</u></span><span class="chip" title="動能 2/4"><b>6506.T</b><i>安川電機</i><em class="g">+2.2%</em><u class="r" title="RS Rating">RS 27</u></span><span class="chip" title="動能 2/4"><b>6645.T</b><i>歐姆龍</i><em class="g">+1.5%</em><u class="r" title="RS Rating">RS 19</u></span><span class="chip weak" title="動能 1/4"><b>ISRG</b><i>直覺手術</i><em class="r">-2.5%</em><u class="g" title="RS Rating">RS 88</u></span><span class="chip weak" title="動能 1/4"><b>EMR</b><i>Emerson</i><em class="r">-0.3%</em><u class="g" title="RS Rating">RS 77</u></span><span class="chip weak" title="動能 1/4"><b>TER</b><i>Teradyne</i><em class="g">+3.3%</em><u class="r" title="RS Rating">RS 6</u></span><span class="chip weak" title="動能 0/4"><b>TSLA</b><i>Tesla</i><em class="r">-4.3%</em><u class="r" title="RS Rating">RS 54</u></span><span class="chip weak" title="動能 0/4"><b>SYM</b><i>Symbotic</i><em class="r">-2.6%</em><u class="r" title="RS Rating">RS 26</u></span><span class="chip weak" title="動能 0/4"><b>9880.HK</b><i>優必選</i><em class="r">-0.9%</em><u class="r" title="RS Rating">RS 26</u></span><span class="chip weak" title="動能 0/4"><b>SERV</b><i>Serve</i><em class="r">-6.9%</em><u class="r" title="RS Rating">RS 2</u></span></div>
+          <div class="llight"><span class="dot" style="background:#f6465a"></span>
+            <span style="color:#f6465a">轉弱</span><small>1.2/4</small></div>
+        </div>
+        <div class="layer">
+          <div class="spine" style="background:#0ea5e9"><b>16</b></div>
+          <div class="lmeta"><div class="lname">消費應用</div><div class="len">Consumer</div></div>
+          <div class="chips"><span class="chip" title="動能 4/4"><b>RBLX</b><i>Roblox</i><em class="g">+2.4%</em><u class="g" title="RS Rating">RS 98</u></span><span class="chip" title="動能 4/4"><b>APP</b><i>AppLovin</i><em class="g">+0.8%</em><u class="g" title="RS Rating">RS 97</u></span><span class="chip" title="動能 4/4"><b>U</b><i>Unity</i><em class="g">+3.5%</em><u class="g" title="RS Rating">RS 94</u></span><span class="chip" title="動能 4/4"><b>SPOT</b><i>Spotify</i><em class="g">+0.3%</em><u class="g" title="RS Rating">RS 93</u></span><span class="chip" title="動能 4/4"><b>SHOP</b><i>Shopify</i><em class="g">+2.1%</em><u class="g" title="RS Rating">RS 91</u></span><span class="chip" title="動能 4/4"><b>DUOL</b><i>多鄰國</i><em class="g">+1.1%</em><u class="g" title="RS Rating">RS 89</u></span><span class="chip" title="動能 4/4"><b>TTD</b><i>Trade Desk</i><em class="g">+1.3%</em><u class="g" title="RS Rating">RS 82</u></span><span class="chip" title="動能 3/4"><b>AAPL</b><i>蘋果</i><em class="r">-0.5%</em><u class="g" title="RS Rating">RS 80</u></span><span class="chip" title="動能 2/4"><b>PINS</b><i>Pinterest</i><em class="r">-0.1%</em><u class="g" title="RS Rating">RS 79</u></span><span class="chip" title="動能 2/4"><b>SNAP</b><i>Snap</i><em class="g">+0.4%</em><u class="r" title="RS Rating">RS 67</u></span><span class="chip weak" title="動能 1/4"><b>META</b><i>Meta</i><em class="r">-1.4%</em><u class="r" title="RS Rating">RS 61</u></span><span class="chip weak" title="動能 1/4"><b>NFLX</b><i>Netflix</i><em class="g">+0.8%</em><u class="r" title="RS Rating">RS 18</u></span><span class="chip weak" title="動能 0/4"><b>0700.HK</b><i>騰訊</i><em class="r">-0.5%</em><u class="r" title="RS Rating">RS 37</u></span><span class="chip weak" title="動能 0/4"><b>GOOGL</b><i>Google</i><em class="r">-0.7%</em><u class="r" title="RS Rating">RS 27</u></span><span class="chip weak" title="動能 0/4"><b>ADBE</b><i>Adobe</i><em class="r">-5.7%</em><u class="r" title="RS Rating">RS 22</u></span></div>
+          <div class="llight"><span class="dot" style="background:#f0b90b"></span>
+            <span style="color:#f0b90b">中性</span><small>2.5/4</small></div>
+        </div>
+        <div class="layer">
+          <div class="spine" style="background:#3b82f6"><b>17</b></div>
+          <div class="lmeta"><div class="lname">企業/垂直產業</div><div class="len">Vertical (ETF Proxy)</div></div>
+          <div class="chips"><span class="chip" title="動能 3/4"><b>ACN</b><i>Accenture</i><em class="r">-3.3%</em><u class="g" title="RS Rating">RS 96</u></span><span class="chip" title="動能 3/4"><b>XLV</b><i>醫療ETF</i><em class="r">-0.1%</em><u class="g" title="RS Rating">RS 80</u></span><span class="chip" title="動能 2/4"><b>IGV</b><i>軟體ETF</i><em class="g">+3.9%</em><u class="r" title="RS Rating">RS 64</u></span><span class="chip" title="動能 2/4"><b>XLF</b><i>金融ETF</i><em class="g">+0.2%</em><u class="r" title="RS Rating">RS 58</u></span><span class="chip" title="動能 2/4"><b>XLE</b><i>能源ETF</i><em class="g">+0.3%</em><u class="r" title="RS Rating">RS 51</u></span><span class="chip weak" title="動能 1/4"><b>XLU</b><i>公用ETF</i><em class="r">-1.0%</em><u class="r" title="RS Rating">RS 67</u></span><span class="chip weak" title="動能 1/4"><b>XLI</b><i>工業ETF</i><em class="r">-0.1%</em><u class="r" title="RS Rating">RS 54</u></span><span class="chip weak" title="動能 1/4"><b>AIQ</b><i>AI ETF</i><em class="g">+1.8%</em><u class="r" title="RS Rating">RS 30</u></span><span class="chip weak" title="動能 1/4"><b>BOTZ</b><i>機器人ETF</i><em class="g">+1.4%</em><u class="r" title="RS Rating">RS 27</u></span><span class="chip weak" title="動能 0/4"><b>SMH</b><i>半導體ETF</i><em class="r">-0.1%</em><u class="r" title="RS Rating">RS 13</u></span><span class="chip weak" title="動能 0/4"><b>SOXX</b><i>費半ETF</i><em class="r">-0.7%</em><u class="r" title="RS Rating">RS 13</u></span></div>
+          <div class="llight"><span class="dot" style="background:#f6465a"></span>
+            <span style="color:#f6465a">轉弱</span><small>1.5/4</small></div>
+        </div>
+
+<footer>觀察策略:當領先指標(★★★)轉弱時,資金將由上游硬件逐步輪動至軟件與應用;當同步指標轉弱,代表整體需求放緩。
+掌握上游變化,就能比市場早一步預測下一輪資金動力。<br>
+*Anthropic (ANT)、xAI (經 SpaceX SPCX) 已上市直接追蹤;OpenAI 未上市,用大股東 (MSFT 等) 股價代理。僅供個人研究,唔構成投資建議。</footer></div>
+</body></html>
