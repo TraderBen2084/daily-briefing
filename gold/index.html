@@ -86,51 +86,60 @@ h1,h2{font-family:'Noto Sans TC',-apple-system,'PingFang TC',sans-serif!importan
 .qt-hero.dn2{background:#6b1d29}.qt-hero.dn1{background:#3a1a20}.qt-hero.up1{background:#12352a}.qt-hero.up2{background:#0f5a3e}
 .qt-hero.dn1 .h-sub,.qt-hero.dn2 .h-sub,.qt-hero.dn1 .h-top,.qt-hero.dn2 .h-top{color:#ffcdd3}
 .qt-hero.up1 .h-sub,.qt-hero.up2 .h-sub,.qt-hero.up1 .h-top,.qt-hero.up2 .h-top{color:#c4f5dd}
-</style><link rel="icon" type="image/svg+xml" href="../assets/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png"><meta name="theme-color" content="#08090b"></head><body><nav class="qt-nav"><div class="qt-nav-in"><a class="home" href="../"><svg viewBox="0 0 120 120" width="22" height="22" aria-hidden="true" style="display:block;flex:none"><rect width="120" height="120" rx="26" fill="#f1f2f4"/><circle cx="60" cy="60" r="28" fill="none" stroke="#08090b" stroke-width="15"/><circle cx="95" cy="95" r="8.5" fill="#13a86b"/></svg>QUANTIMES</a><a class="" href="../us/">美股</a><a class="" href="../hsi/">恒指</a><a class="on" href="../gold/">黃金</a><a class="" href="../crypto/">Crypto</a><a class="" href="../ai-cycle/">AI Cycle</a><a class="" href="../news/">X 新聞</a><a class="" href="../summary/">總評</a><a class="" href="../archive/">存檔</a></div></nav><div class="wrap">
+</style><link rel="icon" type="image/svg+xml" href="../assets/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png"><meta name="theme-color" content="#08090b"><style>
+.sgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:6px 0 2px}
+@media(min-width:640px){.sgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:900px){.sgrid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.sgrid.c3{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.sig{background:#1c1f24;border-radius:6px;padding:7px 8px 8px;display:flex;flex-direction:column;gap:3px;
+  min-width:0;cursor:pointer;color:#f1f2f4;font-family:'Noto Sans TC',-apple-system,'PingFang TC',sans-serif;
+  -webkit-tap-highlight-color:transparent}
+.sig .s-top{display:flex;justify-content:space-between;align-items:baseline;gap:4px;min-width:0}
+.sig .s-k{font-family:'Space Grotesk','Noto Sans TC',sans-serif;font-size:10px;font-weight:700;color:#a9afb8;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sig .s-v{font-family:'Space Grotesk','Noto Sans TC',sans-serif;font-size:17px;font-weight:700;color:#fff;
+  line-height:1.1;white-space:nowrap;margin-left:auto}
+.sig .s-n{font-size:11.5px;font-weight:700;line-height:1.3;display:-webkit-box;-webkit-box-orient:vertical;
+  -webkit-line-clamp:2;overflow:hidden;word-break:break-word}
+.sig .s-d{font-size:10.5px;line-height:1.35;color:#a9afb8;display:-webkit-box;-webkit-box-orient:vertical;
+  -webkit-line-clamp:2;overflow:hidden;word-break:break-word}
+.sig.open .s-n,.sig.open .s-d{-webkit-line-clamp:unset;display:block}
+.sig .s-tag{font-size:9px;padding:0 4px;border:1px solid rgba(255,255,255,.25);border-radius:3px;color:#a9afb8;
+  margin-left:4px;font-weight:400;vertical-align:1px}
+.sig.up1{background:#12352a}.sig.up2{background:#0f5a3e}.sig.dn1{background:#3a1a20}.sig.dn2{background:#6b1d29}
+.sig.up1 .s-d,.sig.up2 .s-d,.sig.up1 .s-k,.sig.up2 .s-k{color:#c4f5dd}
+.sig.dn1 .s-d,.sig.dn2 .s-d,.sig.dn1 .s-k,.sig.dn2 .s-k{color:#ffcdd3}
+.sig.off{opacity:.5}
+.sig.big .s-v{font-size:20px}
+.shead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:12px 0 0;
+  font-size:13px;font-weight:700;color:#f1f2f4;font-family:'Noto Sans TC',-apple-system,'PingFang TC',sans-serif}
+.shead:first-child{margin-top:2px}
+.shead small{font-weight:400;color:#a1a7b0;font-size:11px;margin-left:6px}
+.shead .pill{font-family:'Space Grotesk','Noto Sans TC',sans-serif;font-size:12px;padding:2px 8px;border-radius:4px;
+  background:#1c1f24;color:#fff;white-space:nowrap}
+.shead .pill.up1{background:#12352a}.shead .pill.up2{background:#0f5a3e}
+.shead .pill.dn1{background:#3a1a20}.shead .pill.dn2{background:#6b1d29}
+.slegend{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:10.5px;color:#a1a7b0;margin:4px 0 0}
+.slegend i{display:inline-block;width:12px;height:9px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+</style></head><body><nav class="qt-nav"><div class="qt-nav-in"><a class="home" href="../"><svg viewBox="0 0 120 120" width="22" height="22" aria-hidden="true" style="display:block;flex:none"><rect width="120" height="120" rx="26" fill="#f1f2f4"/><circle cx="60" cy="60" r="28" fill="none" stroke="#08090b" stroke-width="15"/><circle cx="95" cy="95" r="8.5" fill="#13a86b"/></svg>QUANTIMES</a><a class="" href="../us/">美股</a><a class="" href="../hsi/">恒指</a><a class="on" href="../gold/">黃金</a><a class="" href="../crypto/">Crypto</a><a class="" href="../ai-cycle/">AI Cycle</a><a class="" href="../news/">X 新聞</a><a class="" href="../summary/">總評</a><a class="" href="../archive/">存檔</a></div></nav><div class="wrap">
 
 <header>
   <div class="eyebrow">XAUUSD · 1–5 日短 SWING</div>
   <h1>XAUUSD 短 swing 分析</h1>
-  <div class="sub mono">產生時間 2026-12-08 17:15 ET</div>
-  <div class="px mono">GC=F <b>3,783.60</b> <span class="bear">-0.03%</span><span class="tag">收市 2026-12-08</span></div>
+  <div class="sub mono">產生時間 2026-12-10 17:15 ET</div>
+  <div class="px mono">GC=F <b>3,705.40</b> <span class="bear">-2.54%</span><span class="tag">收市 2026-12-10</span></div>
 </header>
 
-<section class="qt-hero "><div class="h-top"><span>黃金 XAUUSD · 方向</span><span>一致性 高 · 入場 一般</span></div><div class="h-big">+1.0 / ±16</div><div class="h-sub">觀望 · 建議 半倉</div></section>
+<section class="qt-hero dn1"><div class="h-top"><span>黃金 XAUUSD · 方向</span><span>一致性 高 · 入場 一般</span></div><div class="h-big">−6.0 / ±16</div><div class="h-sub">偏淡 · 建議 半倉</div></section>
 
-<div class="assay">
-  <div class="row">
-    <div class="k">方向</div>
-    <div>
-      <div class="v neutral">觀望</div>
-      <div class="bar"><span class="zero"></span><i style="left:50%;width:3.1%;background:var(--up)"></i></div>
-    </div>
-    <div class="n mono">+1.0 / ±16</div>
-  </div>
-  <div class="row">
-    <div class="k">一致性</div>
-    <div>
-      <div class="v">高</div>
-      <div class="bar"><i style="left:0;width:70.0%;background:var(--gold)"></i></div>
-    </div>
-    <div class="n mono">模組一致 57%<br>數據齊 100%</div>
-  </div>
-  <div class="row">
-    <div class="k">入場</div>
-    <div>
-      <div class="v fair">一般　<span class="mono"
-        style="font-size:13px;color:var(--muted)">建議 半倉</span></div>
-      <div class="bar"><i style="left:0;width:52.8%;background:var(--gold-hi)"></i></div>
-    </div>
-    <div class="n mono">風險 53 / 100</div>
-  </div>
-</div>
+<div class="sgrid c3"><div class="sig dn1 big" title="方向 · 偏淡" onclick="this.classList.toggle('open')"><div class="s-top"><span class="s-k"></span><span class="s-v">−6.0 / ±16</span></div><div class="s-n">方向 · 偏淡</div></div><div class="sig big" title="一致性 · 高：模組一致 100% · 數據齊 100%" onclick="this.classList.toggle('open')"><div class="s-top"><span class="s-k"></span><span class="s-v">100%</span></div><div class="s-n">一致性 · 高</div><div class="s-d">模組一致 100% · 數據齊 100%</div></div><div class="sig big" title="入場 · 一般：風險 /100 · 建議 半倉" onclick="this.classList.toggle('open')"><div class="s-top"><span class="s-k"></span><span class="s-v">65</span></div><div class="s-n">入場 · 一般</div><div class="s-d">風險 /100 · 建議 半倉</div></div></div>
 
-<div class="flag">日線來源：GC=F 期貨（現貨源已失效）　現貨 3,759.04／期貨 3,783.60，基差 +24.56（+0.65%） —— 方向訊號唔受影響，但關鍵價位要減返個基差先對得返你張 CFD 單。</div><div class="flag warn">⚑ FOMC 議息 喺 21 小時後（12-09 14:00 ET）— 唔好開新嘅足額倉</div>
+<div class="flag">日線來源：GC=F 期貨（現貨源已失效）　現貨 3,682.92／期貨 3,705.40，基差 +22.48（+0.61%） —— 方向訊號唔受影響，但關鍵價位要減返個基差先對得返你張 CFD 單。</div>
 
-<h2>技術<span class="mono">-3.0 / ±6</span></h2><table><tr><td class="l">20EMA / 50EMA 排列</td><td><div class="d">均線交纏，方向未明（3,783.6 / 3,772.8 / 3,932.8）</div></td><td class="p mono neutral">+0.0</td></tr><tr><td class="l">日線 RSI(14)</td><td><div class="d">RSI(14) = 47.8</div></td><td class="p mono neutral">+0.0</td></tr><tr><td class="l">4H MACD 柱狀圖</td><td><div class="d">柱狀圖為負並放大（-4.92）</div></td><td class="p mono bear">-1.0</td></tr><tr><td class="l">距離 20 日高低位（以 ATR 計）</td><td><div class="d">處於區間中段（3,425.2 – 4,156.2）</div></td><td class="p mono neutral">+0.0</td></tr><tr><td class="l">突破亞洲區間後守得住</td><td><div class="d">下破亞洲低位 3,787.7 並守住收市</div></td><td class="p mono bear">-1.0</td></tr><tr><td class="l">假突破（穿完亞洲區間又跌返入）</td><td><div class="d">假突破：曾穿 3,819.0 但收返區間內</div></td><td class="p mono bear">-1.0</td></tr></table><h2>持倉<span class="mono">+0.0 / ±1</span></h2><table><tr><td class="l">COT 管理基金淨好倉擁擠度</td><td><div class="d">淨好倉 92,294（52週第 10 百分位，報告滯後 7 日） — 倉位已洗淡（只顯示，唔計正分）</div></td><td class="p mono neutral">+0.0</td></tr><tr><td class="l">GLD 期權 Max Pain（觀察中，未入分）<span class="tag">只顯示</span></td><td><div class="d">到期 2026-12-11｜Max Pain 340｜GLD 344.61（偏離 +1.4%）｜未平倉 P/C 0.72</div></td><td class="p mono neutral">·</td></tr></table><h2>資金流<span class="mono">+0.0 / ±1</span></h2><table><tr><td class="l">SPDR 持倉 5 日變化</td><td><div class="d">5 日持倉變化 +0.19%（門檻 ±0.5%）</div></td><td class="p mono neutral">+0.0</td></tr><tr><td class="l">SPDR 持倉 20 日趨勢（背景）<span class="tag">只顯示</span></td><td><div class="d">20 日 -0.67% — 橫行（背景，唔計分）</div></td><td class="p mono neutral">·</td></tr></table><h2>宏觀<span class="mono">+2.0 / ±6</span></h2><table><tr><td class="l">利率／美元綜合指標（實質利率＋DXY＋2年期合成一個）</td><td><div class="d">綜合壓力 z = +0.52 → 中性（+0／±3）｜實質利率 z=+1.02、DXY z=-0.12、2年期 z=+0.23</div></td><td class="p mono neutral">+0.0</td></tr><tr><td class="l">黃金 vs 宏觀背馳（宏觀逆風但金唔跌 = 強）</td><td><div class="d">宏觀逆風（z +0.52）但黃金 5 日仍 +4.30% — 強勢確認</div></td><td class="p mono bull">+2.0</td></tr><tr><td class="l">避險需求（VIX）</td><td><div class="d">VIX 5 日 +13.3%（21.8）</div></td><td class="p mono neutral">+0.0</td></tr></table><h2>跨市場<span class="mono">+2.0 / ±2</span></h2><table><tr><td class="l">GDX／黃金比率斜率（礦業股領先）</td><td><div class="d">10 日斜率 +0.588%/日 — 礦業股領先</div></td><td class="p mono bull">+1.0</td></tr><tr><td class="l">XAG／XAU 比率斜率（貴金屬廣度）</td><td><div class="d">XAG/XAU 0.0120，10 日斜率 +0.540%/日 — 貴金屬廣度轉強</div></td><td class="p mono bull">+1.0</td></tr></table>
+<h2>訊號<span>綠 = 利好 · 紅 = 利淡 · 灰 = 中性</span></h2><div class="shead"><span>技術</span><span class="pill dn2">−5.0 / ±6</span></div><div class="sgrid"><div class="sig dn2" title="20EMA / 50EMA 排列：價 &lt; 20EMA &lt; 50EMA，空頭排列（3,705.4 / 3,769.9 / 3,919.4）" onclick="this.classList.toggle('open')"><div class="s-top"><span class="s-k"></span><span class="s-v">−1.0</span></div><div class="s-n">20EMA / 50EMA 排列</div><div class="s-d">價 &lt; 20EMA &lt; 50EMA，空頭排列（3,705.4 / 3,769.9 / 3,919.4）</div></div><div class="sig dn2" title="日線 RSI(14)：RSI(14) = 42.6" onclick="this.classList.toggle('open')"><div class="s-top"><span class="s-k"></span><span class="s-v">−1.0</span></div><div class="s-n">日線 RSI(14)</div><div class="s-d">RSI(14) = 42.6</div></div><div class="sig dn2" title="4H MACD 柱狀圖：柱狀圖為負並放大（-15.85）" onclick="this.classList.toggle('open')"><div class="s-top"><span class="s-k"></span><span class="s-v">−1.0</span></div><div class="s-n">4H MACD 柱狀圖</div><div class="s-d">柱狀圖為負並放大（-15.85）</div></div><div class="sig" title="距離 20 日高低位（以 ATR 計）：處於區間中段（3,425.2 – 4,005.9）" onclick="this.classList.toggle('open')"><div class="s-top"><span class="s-k"></span><span class="s-v">+0.0</span></div><div class="s-n">距離 20 日高低位（以 ATR 計）</div><div class="s-d">處於區間中段（3,425.2 – 4,005.9）</div></div><div class="sig dn2" title="突破亞洲區間後守得住：下破亞洲低位 3,776.7 並守住收市" onclick="this.classList.toggle('open')"><div class="s-top"><span class="s-k"></span><span class="s-v">−1.0</span></div><div class="s-n">突破亞洲區間後守得住</div><div class="s-d">下破亞洲低位 3,776.7 並守住收市</div></div><div class="sig dn2" title="假突破（穿完亞洲區間又跌返入）：假突破：曾穿 3,841.2 但收返區間內" onclick="this.classList.toggle('open')"><div class="s-top"><span class="s-k"></span><span class="s-v">−1.0</span></div><div class="s-n">假突破（穿完亞洲區間又跌返入）</div><div class="s-d">假突破：曾穿 3,841.2 但收返區間內</div></div></div><div class="shead"><span>持倉</span><span class="pill ">+0.0 / ±1</span></div><div class="sgrid"><div class="sig" title="COT 管理基金淨好倉擁擠度：淨好倉 92,294（52週第 10 百分位，報告滯後 9 日） — 倉位已洗淡（只顯示，唔計正分）" onclick="this.classList.toggle('open')"><div class="s-top"><span class="s-k"></span><span class="s-v">+0.0</span></div><div class="s-n">COT 管理基金淨好倉擁擠度</div><div class="s-d">淨好倉 92,294（52週第 10 百分位，報告滯後 9 日） — 倉位已洗淡（只顯示，唔計正分）</div></div><div class="sig" title="GLD 期權 Max Pain（觀察中，未入分）：到期 2026-12-14｜Max Pain 343｜GLD 338.14（偏離 -1.4%）｜未平倉 P/C 0.40" onclick="this.classList.toggle('open')"><div class="s-top"><span class="s-k"></span><span class="s-v">·</span></div><div class="s-n">GLD 期權 Max Pain（觀察中，未入分）<span class="s-tag">只顯示</span></div><div class="s-d">到期 2026-12-14｜Max Pain 343｜GLD 338.14（偏離 -1.4%）｜未平倉 P/C 0.40</div></div></div><div class="shead"><span>資金流</span><span class="pill ">+0.0 / ±1</span></div><div class="sgrid"><div class="sig" title="SPDR 持倉 5 日變化：5 日持倉變化 +0.44%（門檻 ±0.5%）" onclick="this.classList.toggle('open')"><div class="s-top"><span class="s-k"></span><span class="s-v">+0.0</span></div><div class="s-n">SPDR 持倉 5 日變化</div><div class="s-d">5 日持倉變化 +0.44%（門檻 ±0.5%）</div></div><div class="sig" title="SPDR 持倉 20 日趨勢（背景）：20 日 -0.75% — 橫行（背景，唔計分）" onclick="this.classList.toggle('open')"><div class="s-top"><span class="s-k"></span><span class="s-v">·</span></div><div class="s-n">SPDR 持倉 20 日趨勢（背景）<span class="s-tag">只顯示</span></div><div class="s-d">20 日 -0.75% — 橫行（背景，唔計分）</div></div></div><div class="shead"><span>宏觀</span><span class="pill dn1">−1.0 / ±6</span></div><div class="sgrid"><div class="sig" title="利率／美元綜合指標（實質利率＋DXY＋2年期合成一個）：綜合壓力 z = -0.69 → 中性（+0／±3）｜實質利率 z=-1.38、DXY z=+0.66、2年期 z=-1.01" onclick="this.classList.toggle('open')"><div class="s-top"><span class="s-k"></span><span class="s-v">+0.0</span></div><div class="s-n">利率／美元綜合指標（實質利率＋DXY＋2年期合成一個）</div><div class="s-d">綜合壓力 z = -0.69 → 中性（+0／±3）｜實質利率 z=-1.38、DXY z=+0.66、2年期 z=-1.01</div></div><div class="sig dn2" title="黃金 vs 宏觀背馳（宏觀逆風但金唔跌 = 強）：宏觀順風（z -0.69）但黃金 5 日只 -1.74% — 升唔郁警號" onclick="this.classList.toggle('open')"><div class="s-top"><span class="s-k"></span><span class="s-v">−2.0</span></div><div class="s-n">黃金 vs 宏觀背馳（宏觀逆風但金唔跌 = 強）</div><div class="s-d">宏觀順風（z -0.69）但黃金 5 日只 -1.74% — 升唔郁警號</div></div><div class="sig up2" title="避險需求（VIX）：VIX 5 日 +42.1%（26.2）" onclick="this.classList.toggle('open')"><div class="s-top"><span class="s-k"></span><span class="s-v">+1.0</span></div><div class="s-n">避險需求（VIX）</div><div class="s-d">VIX 5 日 +42.1%（26.2）</div></div></div><div class="shead"><span>跨市場</span><span class="pill ">+0.0 / ±2</span></div><div class="sgrid"><div class="sig up2" title="GDX／黃金比率斜率（礦業股領先）：10 日斜率 +0.038%/日 — 礦業股領先" onclick="this.classList.toggle('open')"><div class="s-top"><span class="s-k"></span><span class="s-v">+1.0</span></div><div class="s-n">GDX／黃金比率斜率（礦業股領先）</div><div class="s-d">10 日斜率 +0.038%/日 — 礦業股領先</div></div><div class="sig dn2" title="XAG／XAU 比率斜率（貴金屬廣度）：XAG/XAU 0.0117，10 日斜率 -0.033%/日 — 廣度轉弱" onclick="this.classList.toggle('open')"><div class="s-top"><span class="s-k"></span><span class="s-v">−1.0</span></div><div class="s-n">XAG／XAU 比率斜率（貴金屬廣度）</div><div class="s-d">XAG/XAU 0.0117，10 日斜率 -0.033%/日 — 廣度轉弱</div></div></div><div class="slegend"><span><i style="background:#0f5a3e"></i>利好（深 = 滿分）</span><span><i style="background:#12352a"></i>略利好</span><span><i style="background:#1c1f24;border:1px solid #333"></i>中性</span><span><i style="background:#3a1a20"></i>略利淡</span><span><i style="background:#6b1d29"></i>利淡</span><span>· 撳格睇全文</span></div>
 
-<h2>入場風險細項<span class="mono">53 / 100</span></h2>
-<table><tr><td class="l">·</td><td><div class="d">GVZ 處於 90 日第 92 百分位</div></td><td></td></tr><tr><td class="l">·</td><td><div class="d">當日真實波幅 = 0.44 × ATR20</div></td><td></td></tr><tr><td class="l">·</td><td><div class="d">距離 20EMA 0.10 個 ATR</div></td><td></td></tr><tr><td class="l">未來事件</td><td><div class="d">FOMC 議息　12-09 14:00 ET</div></td><td></td></tr><tr><td class="l">未來事件</td><td><div class="d">非農就業　01-01 08:30 ET</div></td><td></td></tr><tr><td class="l">未來事件</td><td><div class="d">非農就業　02-05 08:30 ET</div></td><td></td></tr></table>
+<h2>入場風險細項<span class="mono">65 / 100</span></h2>
+<div class="sgrid"><div class="sig" title="GVZ 處於 90 日第 93 百分位" onclick="this.classList.toggle('open')"><div class="s-top"><span class="s-k">風險</span><span class="s-v"></span></div><div class="s-n">GVZ 處於 90 日第 93 百分位</div></div><div class="sig" title="當日真實波幅 = 1.48 × ATR20" onclick="this.classList.toggle('open')"><div class="s-top"><span class="s-k">風險</span><span class="s-v"></span></div><div class="s-n">當日真實波幅 = 1.48 × ATR20</div></div><div class="sig" title="距離 20EMA 0.58 個 ATR" onclick="this.classList.toggle('open')"><div class="s-top"><span class="s-k">風險</span><span class="s-v"></span></div><div class="s-n">距離 20EMA 0.58 個 ATR</div></div><div class="sig" title="非農就業：01-01 08:30 ET" onclick="this.classList.toggle('open')"><div class="s-top"><span class="s-k">事件</span><span class="s-v"></span></div><div class="s-n">非農就業</div><div class="s-d">01-01 08:30 ET</div></div><div class="sig" title="非農就業：02-05 08:30 ET" onclick="this.classList.toggle('open')"><div class="s-top"><span class="s-k">事件</span><span class="s-v"></span></div><div class="s-n">非農就業</div><div class="s-d">02-05 08:30 ET</div></div></div>
 
 <footer>
   數據來源狀態：<span class="mono">yf:GC=F@2y✓ · yf:SI=F@2y✓ · spot_quote✓ · yf1h:GC=F✓ · yf:GC=F@6mo✓ · yf:^GVZ@2y✓ · yf:DX-Y.NYB@3y✓ · yf:^VIX@2y✓ · yf:GDX@2y✓ · yf:GLD@6mo✓ · fred:DFII10✓ · fred:DGS2✓ · spdr✓ · cot✓ · gld_options✓</span><br>
