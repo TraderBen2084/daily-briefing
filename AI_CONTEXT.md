@@ -87,3 +87,9 @@ _to_delete/        ← 待 Ben 自己刪嘅舊檔
 - 第 1 步已完成：news_sentiment.py 並排計 legacy（頂層欄位，不變）+ v2（days[].v2）+ 覆蓋數字（days[].cov）；每次結果追加入 modules/x-news/sentiment_history.csv
 - Grok 新欄位（每條新聞可選加寫）：類別 / 範圍 / 類型 / 大市方向 / 板塊；build_news.py FIELD 已識別，冇寫都照常運作
 - 技術報告：https://claude.ai/artifact/1Hzk8LSXzfGudvqtzfX56B
+
+## TradingView watchlist（2026-12-14 改用 TradingView MCP，唔再用 Chrome）
+- 19:12 排程「TradingView watchlist 更新（Quantimes + S2 pullback）」：清空再加入
+  - modules/earnings-gap/tv_watchlist.txt → 🤖Quantimes（id 359994723）
+  - modules/us-screener/tv_s2.txt（us_screener.write_tv_s2 產生：###S2 PULLBACK + ###WATCH - 1 CONDITION SHORT）→ 🤖S2 pullback（id 360013267）
+- 19:05「Earnings Gap 原因」只做 WebSearch 原因
