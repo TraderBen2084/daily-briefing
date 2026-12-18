@@ -1,17 +1,19 @@
 {
  "schema": 1,
- "generated": "2026-12-17T20:30",
+ "generated": "2026-12-18T10:15",
  "note": "light: LONG_ONLY / SHORT_ONLY / NO_TRADE。valid_for = 交易時段日期（HK50 用香港日期，XAUUSD 用美東日期）",
  "signals": {
   "HK50": {
    "symbol": "HK50",
-   "source_date": "2026-12-17",
-   "valid_for": "2026-12-18",
-   "score": -4.0,
-   "conviction": 7.8,
-   "raw_light": "SHORT_ONLY",
-   "light": "SHORT_ONLY",
-   "reasons": [],
+   "source_date": "2026-12-18",
+   "valid_for": "2026-12-21",
+   "score": -0.5,
+   "conviction": 3.8,
+   "raw_light": "NO_TRADE",
+   "light": "NO_TRADE",
+   "reasons": [
+    "方向分中性"
+   ],
    "events": []
   },
   "XAUUSD": {
