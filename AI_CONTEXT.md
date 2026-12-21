@@ -93,3 +93,10 @@ _to_delete/        ← 待 Ben 自己刪嘅舊檔
   - modules/earnings-gap/tv_watchlist.txt → 🤖Quantimes（id 359994723）
   - modules/us-screener/tv_s2.txt（us_screener.write_tv_s2 產生：###S2 PULLBACK + ###WATCH - 1 CONDITION SHORT）→ 🤖S2 pullback（id 360013267）
 - 19:05「Earnings Gap 原因」只做 WebSearch 原因
+
+## 新聞指標 v3：中長線 / 背離（2026-12-21，Ben 確認冇短線預測力，改睇趨勢同背離）
+- news_sentiment.py `_trend()` → days[].v3：10 / 20 日好淡比例 = 利好權重 ÷（利好 + 利淡）權重，只用乾淨版新聞；宏觀線 = 類別 MAC/MON/FIS/GEO（舊格式用市場 = 宏觀）
+- 趨勢：10 日比 20 日 ≥ +3 個百分點 = 轉好，≤ −3 = 轉差；背離用標普 20 日區間位置 + 有冇創 20 日新高 / 新低
+- 狀態：bottom_div 壞消息唔跌 / bottom_warn 新聞先轉好（低位）/ top_div 好消息唔升 / top_warn 新聞先轉差（高位）/ sync / none
+- 頁面：X 新聞頁頂新卡 + 圖；舊每日分數摺埋；美股頁精簡版只顯示狀態
+- 未做：同 Market Monitor 寬度確認（強 / 弱背離），跑一兩星期後再加
