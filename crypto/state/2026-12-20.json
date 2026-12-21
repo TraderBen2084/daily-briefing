@@ -1,0 +1,52 @@
+{
+ "date": "2026-12-20",
+ "generated": "2026-12-20 20:06",
+ "risk": {
+  "label": "Neutral",
+  "sum": 0,
+  "votes": {
+   "nasdaq_trend": 1,
+   "dxy": -1,
+   "real_yield": 0,
+   "stablecoin_mcap": 0,
+   "btc_etf_flow": null
+  },
+  "coverage": "覆蓋 4/5"
+ },
+ "alt": {
+  "label": "山寨友好",
+  "sum": 3,
+  "votes": {
+   "btc_dominance": 1,
+   "eth_btc": 1,
+   "alt_vs_btc_mcap": 1,
+   "breadth": -1,
+   "alt_volume_share": 1
+  },
+  "coverage": "覆蓋 5/5"
+ },
+ "btc": {
+  "label": "初熊",
+  "fundamental_avg": 48.7,
+  "factors": {
+   "valuation": 97.3,
+   "holder": 0.4,
+   "liquidity": 48.5,
+   "flows": null
+  },
+  "trend": 0.0,
+  "coverage": "覆蓋 4/5"
+ },
+ "coins": {
+  "BTC": {
+   "direction": "做空",
+   "dir_score": -2.75,
+   "trend_score": -3.0,
+   "crowd_score": 0.25,
+   "setup": "收斂（區間收窄）",
+   "quality": 67
+  }
+ },
+ "coverage_pct": 87.0,
+ "warnings": []
+}
