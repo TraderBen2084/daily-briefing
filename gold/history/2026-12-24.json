@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "as_of": "2026-12-24 17:15:05",
+ "as_of": "2026-12-25 17:15:04",
  "session_date": "2026-12-24",
  "price": {
   "is_spot": false,
@@ -10,7 +10,7 @@
   "spot": 3636.98999,
   "basis": 9.709961,
   "basis_pct": 0.266978,
-  "spot_quote_at_utc": "2026-12-24 22:14:41"
+  "spot_quote_at_utc": "2026-12-25 22:14:42"
  },
  "signals": {
   "a1_ema_stack": {
@@ -41,7 +41,7 @@
    "points": 1.0,
    "display_only": false,
    "skipped": false,
-   "detail": "柱狀圖為正並放大（+6.81）"
+   "detail": "柱狀圖為正並放大（+6.88）"
   },
   "a4_key_level": {
    "module": "A",
@@ -81,7 +81,7 @@
    "points": 0.0,
    "display_only": false,
    "skipped": false,
-   "detail": "淨好倉 105,651（52週第 46 百分位，報告滯後 3 日） — 中性"
+   "detail": "淨好倉 105,651（52週第 46 百分位，報告滯後 4 日） — 中性"
   },
   "b2_gld_max_pain": {
    "module": "B",
@@ -101,7 +101,7 @@
    "points": 1.0,
    "display_only": false,
    "skipped": false,
-   "detail": "5 日持倉變化 +0.80%（門檻 ±0.5%）"
+   "detail": "5 日持倉變化 +1.17%（門檻 ±0.5%）"
   },
   "c2_spdr_20d_regime": {
    "module": "C",
@@ -111,7 +111,7 @@
    "points": 0.0,
    "display_only": true,
    "skipped": false,
-   "detail": "20 日 +0.94% — 橫行（背景，唔計分）"
+   "detail": "20 日 +0.88% — 橫行（背景，唔計分）"
   },
   "d1_rates_usd_composite": {
    "module": "D",
@@ -161,7 +161,7 @@
    "points": 1.0,
    "display_only": false,
    "skipped": false,
-   "detail": "XAG/XAU 0.0117，10 日斜率 +0.123%/日 — 貴金屬廣度轉強"
+   "detail": "XAG/XAU 0.0116，10 日斜率 +0.080%/日 — 貴金屬廣度轉強"
   }
  },
  "direction": {
@@ -228,7 +228,7 @@
   },
   "yf:^VIX@2y": {
    "ok": true,
-   "note": "505 日"
+   "note": "504 日"
   },
   "yf:GDX@2y": {
    "ok": true,
@@ -248,7 +248,7 @@
   },
   "spdr": {
    "ok": true,
-   "note": "最新 2026-12-23 = 1,036.9 噸"
+   "note": "最新 2026-12-24 = 1,036.9 噸"
   },
   "cot": {
    "ok": true,
