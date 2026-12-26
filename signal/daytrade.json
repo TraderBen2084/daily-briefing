@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated": "2026-12-25T20:30",
+ "generated": "2026-12-26T10:15",
  "note": "light: LONG_ONLY / SHORT_ONLY / NO_TRADE。valid_for = 交易時段日期（HK50 用香港日期，XAUUSD 用美東日期）",
  "signals": {
   "HK50": {

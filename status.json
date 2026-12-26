@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-25T20:30",
+ "generated": "2026-12-26T10:15",
  "modules": [
   {
    "key": "us",
@@ -9,7 +9,7 @@
    "sub": "S&P 7,430.93 · 聖誕節全日休市",
    "sig": 0,
    "date": "2026-12-25",
-   "updated": "2026-12-25 20:30:02.252767",
+   "updated": "2026-12-26 10:15:02.943989",
    "stale": false,
    "scored": true
   },
@@ -22,7 +22,7 @@
    "sig": 0,
    "date": "2026-12-24",
    "updated": "2026-12-25 10:00:18.196568",
-   "stale": false,
+   "stale": true,
    "scored": true
   },
   {
@@ -34,7 +34,7 @@
    "sig": 0,
    "date": "2026-12-24",
    "updated": "2026-12-25 17:15:05.010910",
-   "stale": false,
+   "stale": true,
    "scored": true
   },
   {
