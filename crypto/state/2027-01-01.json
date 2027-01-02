@@ -1,0 +1,52 @@
+{
+ "date": "2027-01-01",
+ "generated": "2027-01-01 20:06",
+ "risk": {
+  "label": "Neutral",
+  "sum": 0,
+  "votes": {
+   "nasdaq_trend": 0,
+   "dxy": -1,
+   "real_yield": 0,
+   "stablecoin_mcap": 0,
+   "btc_etf_flow": 1
+  },
+  "coverage": "覆蓋 5/5"
+ },
+ "alt": {
+  "label": "山寨友好",
+  "sum": 3,
+  "votes": {
+   "btc_dominance": 1,
+   "eth_btc": 1,
+   "alt_vs_btc_mcap": 1,
+   "breadth": -1,
+   "alt_volume_share": 1
+  },
+  "coverage": "覆蓋 5/5"
+ },
+ "btc": {
+  "label": "初熊",
+  "fundamental_avg": 42.2,
+  "factors": {
+   "valuation": 96.2,
+   "holder": 6.7,
+   "liquidity": 29.6,
+   "flows": 36.3
+  },
+  "trend": 12.5,
+  "coverage": "覆蓋 5/5"
+ },
+ "coins": {
+  "UNI": {
+   "direction": "做多",
+   "dir_score": 2.0,
+   "trend_score": 1.0,
+   "crowd_score": 1.0,
+   "setup": null,
+   "quality": null
+  }
+ },
+ "coverage_pct": 100.0,
+ "warnings": []
+}
